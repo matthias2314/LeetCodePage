@@ -1,4 +1,267 @@
 {
   "goal": 50,
-  "problems": []
+  "problems": [
+    {
+      "id": "two-sum",
+      "number": 1,
+      "title": "Two Sum",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Hash Table"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "c",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-08-21",
+      "url": "https://leetcode.com/problems/two-sum/",
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
+    },
+    {
+      "id": "add-two-numbers",
+      "number": 2,
+      "title": "Add Two Numbers",
+      "difficulty": "Medium",
+      "tags": [
+        "Linked List",
+        "Math",
+        "Recursion"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "python",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-08-22",
+      "url": "https://leetcode.com/problems/add-two-numbers/",
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
+    },
+    {
+      "id": "longest-substring-without-repeating-characters",
+      "number": 3,
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "Medium",
+      "tags": [
+        "Hash Table",
+        "String",
+        "Sliding Window"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "python",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-11-07",
+      "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
+    },
+    {
+      "id": "palindrome-number",
+      "number": 9,
+      "title": "Palindrome Number",
+      "difficulty": "Easy",
+      "tags": [
+        "Math"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "c",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-09-15",
+      "url": "https://leetcode.com/problems/palindrome-number/",
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
+    },
+    {
+      "id": "roman-to-integer",
+      "number": 13,
+      "title": "Roman to Integer",
+      "difficulty": "Easy",
+      "tags": [
+        "Hash Table",
+        "Math",
+        "String"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "c",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-09-18",
+      "url": "https://leetcode.com/problems/roman-to-integer/",
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
+    },
+    {
+      "id": "word-frequency",
+      "number": 192,
+      "title": "Word Frequency",
+      "difficulty": "Medium",
+      "tags": [
+        "Shell"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "bash",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-09-14",
+      "url": "https://leetcode.com/problems/word-frequency/",
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
+    },
+    {
+      "id": "valid-phone-numbers",
+      "number": 193,
+      "title": "Valid Phone Numbers",
+      "difficulty": "Easy",
+      "tags": [
+        "Shell"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "bash",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-09-02",
+      "url": "https://leetcode.com/problems/valid-phone-numbers/",
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
+    },
+    {
+      "id": "transpose-file",
+      "number": 194,
+      "title": "Transpose File",
+      "difficulty": "Medium",
+      "tags": [
+        "Shell"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "bash",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-09-14",
+      "url": "https://leetcode.com/problems/transpose-file/",
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
+    },
+    {
+      "id": "tenth-line",
+      "number": 195,
+      "title": "Tenth Line",
+      "difficulty": "Easy",
+      "tags": [
+        "Shell"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "bash",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-09-14",
+      "url": "https://leetcode.com/problems/tenth-line/",
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
+    },
+    {
+      "id": "circle-and-rectangle-overlapping",
+      "number": 1401,
+      "title": "Circle and Rectangle Overlapping",
+      "difficulty": "Medium",
+      "tags": [
+        "Math",
+        "Geometry"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "c",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-09-19",
+      "url": "https://leetcode.com/problems/circle-and-rectangle-overlapping/",
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
+    },
+    {
+      "id": "running-sum-of-1d-array",
+      "number": 1480,
+      "title": "Running Sum of 1d Array",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Prefix Sum"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "python",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-11-01",
+      "url": "https://leetcode.com/problems/running-sum-of-1d-array/",
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
+    },
+    {
+      "id": "construct-uniform-parity-array-i",
+      "number": 3875,
+      "title": "Construct Uniform Parity Array I",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Math"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "c",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-09-02",
+      "url": "https://leetcode.com/problems/construct-uniform-parity-array-i/",
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
+    }
+  ]
 }
