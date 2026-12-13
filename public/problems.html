@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Every LeetCode problem I have logged.">
+  <title>Problems · LeetCode Log</title>
+
+  <!-- Set the theme BEFORE the first paint, so dark mode never flashes white.
+       This must be inline and synchronous; it's the only inline script on purpose. -->
+  <script>
+    try {
+      const saved = localStorage.getItem("theme");
+      const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved === "dark" ? "night" : saved; // "dark" = the old 2-theme setting
+      document.documentElement.dataset.theme = theme ?? (prefersDark ? "night" : "light");
+    } catch {}
+  </script>
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho:wght@400;500;600;700&display=swap">
+
+  <!-- Styles: general → specific. Later files can override earlier ones. -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/problems.css">
+
+  <!-- type="module" scripts are deferred: they run after the HTML is parsed -->
+  <script type="module" src="js/pages/problems.js"></script>
+</head>
+<body class="app" data-page="problems">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Navigation rail (repeated on every page; aria-current marks this page).
+       On phones it becomes a bar at the bottom of the screen (layout.css). -->
+  <aside class="rail">
+    <a class="rail-brand" href="index.html" data-label="LeetCode Log"><span class="hanko" lang="ja" aria-hidden="true">進</span><span class="visually-hidden">LeetCode Log, home</span></a>
+    <nav class="rail-nav" aria-label="Main">
+      <a class="rail-link" href="index.html" data-label="Home"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#home"></use></svg><span class="visually-hidden">Home</span></a>
+      <a class="rail-link" href="problems.html" data-label="Problems" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#problems"></use></svg><span class="visually-hidden">Problems</span></a>
+      <a class="rail-link" href="notes.html" data-label="Notes"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#notes"></use></svg><span class="visually-hidden">Notes</span></a>
+      <a class="rail-link" href="statistics.html" data-label="Statistics"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#statistics"></use></svg><span class="visually-hidden">Statistics</span></a>
+    </nav>
+    <button class="rail-link rail-theme" type="button" data-theme-toggle data-label="Theme"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#sun"></use></svg></button>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="page">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Problems</h1>
+          <p class="page-subtitle" data-summary>Loading…</p>
+        </div>
+        <button class="btn btn-primary" type="button" data-open-add>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#plus"></use></svg>Add problem
+        </button>
+      </header>
+
+      <!-- Filters. Their state is mirrored in the URL (?difficulty=Easy&q=sum…) -->
+      <div class="problems-toolbar">
+        <div class="pill-group" role="group" aria-label="Filter by difficulty" data-difficulty-pills>
+          <button class="pill" type="button" data-difficulty="all" aria-pressed="true">All <span class="pill-count" data-count="all">0</span></button>
+          <button class="pill level-easy" type="button" data-difficulty="Easy" aria-pressed="false"><span class="dot"></span>Easy <span class="pill-count" data-count="Easy">0</span></button>
+          <button class="pill level-medium" type="button" data-difficulty="Medium" aria-pressed="false"><span class="dot"></span>Medium <span class="pill-count" data-count="Medium">0</span></button>
+          <button class="pill level-hard" type="button" data-difficulty="Hard" aria-pressed="false"><span class="dot"></span>Hard <span class="pill-count" data-count="Hard">0</span></button>
+        </div>
+
+        <div class="toolbar-controls">
+          <label class="search-field">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#search"></use></svg>
+            <span class="visually-hidden">Search problems</span>
+            <input class="input" type="search" placeholder="Search title or number…" autocomplete="off" data-search>
+          </label>
+          <label>
+            <span class="visually-hidden">Filter by tag</span>
+            <select class="select" data-tag-filter>
+              <option value="">All tags</option>
+            </select>
+          </label>
+          <label>
+            <span class="visually-hidden">Filter by status</span>
+            <select class="select" data-status-filter>
+              <option value="">Any status</option>
+              <option value="solved">Solved</option>
+              <option value="attempted">Attempted</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <section class="problems-card">
+        <div class="table-wrap">
+          <table class="data-table problems-table">
+            <caption class="visually-hidden">Logged LeetCode problems</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="col-status"><span class="visually-hidden">Status</span></th>
+                <th scope="col" class="col-number" data-sort-key="number"><button class="sort-button" type="button">#<svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-down"></use></svg></button></th>
+                <th scope="col" data-sort-key="title"><button class="sort-button" type="button">Title<svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-down"></use></svg></button></th>
+                <th scope="col" class="col-difficulty" data-sort-key="difficulty"><button class="sort-button" type="button">Difficulty<svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-down"></use></svg></button></th>
+                <th scope="col" class="col-rating" data-sort-key="myRating"><button class="sort-button" type="button">Rating<svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-down"></use></svg></button></th>
+                <th scope="col" class="col-lang">Languages</th>
+                <th scope="col" class="col-date" data-sort-key="solvedAt"><button class="sort-button" type="button">Date<svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-down"></use></svg></button></th>
+                <th scope="col" class="col-notes"><span class="visually-hidden">Notes</span></th>
+                <th scope="col" class="col-arrow"><span class="visually-hidden">Open</span></th>
+              </tr>
+            </thead>
+            <tbody data-rows></tbody>
+          </table>
+        </div>
+
+        <div class="empty-state" data-empty hidden>
+          <h2>No problems match</h2>
+          <p>Try a different search or clear the filters.</p>
+        </div>
+
+        <nav class="pagination" aria-label="Pagination" data-pagination hidden></nav>
+      </section>
+    </div>
+  </main>
+  <!-- Add-problem form. A native <dialog>, opened with showModal() from JS -->
+  <dialog class="dialog" id="add-dialog" aria-labelledby="add-dialog-title">
+    <form class="dialog-form" data-add-form novalidate>
+      <header class="dialog-header">
+        <h2 id="add-dialog-title">Add a problem</h2>
+        <button class="btn btn-ghost btn-icon" type="button" data-close-dialog>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#close"></use></svg><span class="visually-hidden">Close</span>
+        </button>
+      </header>
+
+      <div class="dialog-body">
+        <p class="form-error" data-form-error role="alert" hidden></p>
+
+        <h3 class="dialog-section-title">Problem</h3>
+        <div class="form-grid">
+          <label class="field">
+            <span class="field-label">Number</span>
+            <input class="input" name="number" type="number" min="1" max="10000" required placeholder="1">
+          </label>
+          <label class="field field-wide">
+            <span class="field-label">Title</span>
+            <input class="input" name="title" type="text" maxlength="120" required placeholder="Two Sum">
+          </label>
+          <label class="field">
+            <span class="field-label">Difficulty</span>
+            <select class="select" name="difficulty" required>
+              <option value="Easy">Easy</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">Status</span>
+            <select class="select" name="status">
+              <option value="solved">Solved</option>
+              <option value="attempted">Attempted</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">My rating (1–5)</span>
+            <input class="input" name="myRating" type="number" min="1" max="5" value="3" required>
+          </label>
+          <label class="field field-full">
+            <span class="field-label">Tags</span>
+            <input class="input" name="tags" type="text" placeholder="Array, Hash Table" list="tag-suggestions">
+            <span class="field-hint">Separate tags with commas.</span>
+            <datalist id="tag-suggestions" data-tag-suggestions></datalist>
+          </label>
+        </div>
+
+        <h3 class="dialog-section-title">Submission</h3>
+        <div class="form-grid">
+          <label class="field">
+            <span class="field-label">Date</span>
+            <input class="input" name="solvedAt" type="date" required>
+          </label>
+          <label class="field">
+            <span class="field-label">Language</span>
+            <select class="select" name="language">
+              <option value="c" selected>C</option>
+              <option value="cpp">C++</option>
+              <option value="java">Java</option>
+              <option value="python">Python</option>
+              <option value="csharp">C#</option>
+              <option value="javascript">JavaScript</option>
+              <option value="typescript">TypeScript</option>
+              <option value="php">PHP</option>
+              <option value="swift">Swift</option>
+              <option value="kotlin">Kotlin</option>
+              <option value="dart">Dart</option>
+              <option value="go">Go</option>
+              <option value="ruby">Ruby</option>
+              <option value="scala">Scala</option>
+              <option value="rust">Rust</option>
+              <option value="racket">Racket</option>
+              <option value="erlang">Erlang</option>
+              <option value="elixir">Elixir</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">Runtime</span>
+            <input class="input" name="runtime" type="text" placeholder="72 ms">
+          </label>
+          <label class="field">
+            <span class="field-label">Memory</span>
+            <input class="input" name="memory" type="text" placeholder="17.4 MB">
+          </label>
+          <label class="field">
+            <span class="field-label">Beats (%)</span>
+            <input class="input" name="beats" type="number" min="0" max="100" step="0.1" placeholder="80.7">
+          </label>
+        </div>
+
+        <h3 class="dialog-section-title">Content (Markdown)</h3>
+        <label class="field">
+          <span class="field-label">Description</span>
+          <textarea class="textarea" name="description" rows="4" placeholder="Describe the problem in your own words…"></textarea>
+        </label>
+        <label class="field">
+          <span class="field-label">Solution code</span>
+          <textarea class="textarea textarea-code" name="code" rows="8" spellcheck="false" placeholder="class Solution:&#10;    ..."></textarea>
+          <span class="field-hint">Paste only the code; it's saved as a fenced block in solution.md.</span>
+        </label>
+        <label class="field">
+          <span class="field-label">Notes</span>
+          <textarea class="textarea" name="notes" rows="6" placeholder="## Idea&#10;&#10;## Complexity&#10;&#10;## Observations"></textarea>
+        </label>
+      </div>
+
+      <footer class="dialog-footer">
+        <button class="btn btn-secondary" type="button" data-close-dialog>Cancel</button>
+        <button class="btn btn-primary" type="submit" data-submit>Save problem</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- One table row. JS clones this for every problem (see renderRow in problems.js) -->
+  <template id="problem-row-template">
+    <tr class="problem-row">
+      <td class="col-status" data-field="status"></td>
+      <td class="col-number" data-field="number"></td>
+      <td class="col-title">
+        <a class="row-link" data-field="title"></a>
+        <p class="row-tags" data-field="tags"></p>
+      </td>
+      <td class="col-difficulty"><span data-field="difficulty"></span></td>
+      <td class="col-rating"><span data-field="rating"></span></td>
+      <td class="col-lang" data-field="languages"></td>
+      <td class="col-date" data-field="date"></td>
+      <td class="col-notes" data-field="notes"></td>
+      <td class="col-arrow"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-right"></use></svg></td>
+    </tr>
+  </template>
+
+  <!-- Toast messages are added here by js/core/toast.js -->
+  <div class="toast-region" data-toast-region aria-live="polite"></div>
+</body>
+</html>

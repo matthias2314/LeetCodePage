@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Concept B2 · Warm dusk</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+:root{--bg:#1c120c;--ink:#f6e7d3;--muted:#b09a83;--line:rgba(246,231,211,.14);--gold:#e9a55b;--red:#e8643f;--easy:#8fc79a;--med:#f0b85a;--hard:#ef7a5e}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:300 15px/1.5 Inter,sans-serif;overflow:hidden}
+.scene{position:fixed;inset:0}
+.scene img{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:50% 65%;
+ filter:sepia(.55) saturate(1.5) brightness(.46) contrast(1.2) hue-rotate(-10deg);
+ -webkit-mask-image:linear-gradient(to right,transparent,#000 60%);mask-image:linear-gradient(to right,transparent,#000 60%)}
+.scene:after{content:"";position:absolute;inset:0;background:radial-gradient(40% 50% at 76% 42%,rgba(240,120,60,.22),transparent 70%),linear-gradient(to top,rgba(28,18,12,.7),transparent 40%)}
+body{background:radial-gradient(120% 90% at 0% 0%,#2a1a10,#1c120c 55%)}
+/* slim icon rail */
+.rail{position:fixed;left:0;top:0;bottom:0;width:76px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 0;border-right:1px solid var(--line);z-index:2;background:rgba(28,18,12,.55);backdrop-filter:blur(8px)}
+.rail .logo{font:500 22px "Shippori Mincho";color:var(--red);margin-bottom:30px}
+.rail a{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--muted);font-size:12px}
+.rail a.on{background:rgba(239,232,218,.08);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.rail .sp{flex:1}
+main{position:relative;z-index:1;margin-left:76px;height:100%;display:flex;flex-direction:column;padding:64px 72px 40px}
+.eyebrow{font:500 11px Inter;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+h1{font:400 76px/1 "Shippori Mincho";margin-top:22px;letter-spacing:-.01em}
+.sub{margin-top:18px;color:var(--muted);max-width:30ch}
+.stats{display:flex;gap:56px;margin-top:56px;align-items:flex-end}
+.stat .n{font:400 92px/.85 "Shippori Mincho"}.stat small{display:block;margin-top:12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.stat.sm .n{font-size:40px}.stat.sm i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.ring{width:96px;height:96px}
+.tate{position:absolute;right:56px;top:64px;writing-mode:vertical-rl;font:400 26px "Shippori Mincho";letter-spacing:.5em;color:var(--ink);opacity:.9}
+.tate b{color:var(--red);font-weight:400}
+.recent{margin-top:auto}.recent h2{font:500 11px Inter;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,220px));gap:14px}
+.card{padding:18px;border-radius:16px;background:rgba(52,33,22,.55);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
+.card .num{font:400 13px "Shippori Mincho";color:var(--gold)}.card .t{margin-top:22px;font-weight:500;line-height:1.3;min-height:2.6em}
+.card .meta{display:flex;justify-content:space-between;margin-top:14px;font-size:12px;color:var(--muted)}
+</style></head><body>
+<div class="scene"><img src="../assets/images/mount-fuji.webp" alt=""></div>
+<aside class="rail"><span class="logo">進</span><a class="on">⌂</a><a>☰</a><a>✎</a><a>▥</a><span class="sp"></span><a>☾</a></aside>
+<p class="tate">一日<b>一歩</b></p>
+<main>
+ <p class="eyebrow">LeetCode Log · 12 December</p>
+ <h1>Good evening,<br>Matthias</h1>
+ <p class="sub">Small steps every day lead to great results.</p>
+ <div class="stats">
+  <div class="stat"><span class="n" id="total"></span><small>Solved</small></div>
+  <svg class="ring" viewBox="0 0 100 100" id="ring"></svg>
+  <div class="stat sm"><span class="n" id="e"></span><small><i style="background:var(--easy)"></i>Easy</small></div>
+  <div class="stat sm"><span class="n" id="m"></span><small><i style="background:var(--med)"></i>Medium</small></div>
+  <div class="stat sm"><span class="n" id="h"></span><small><i style="background:var(--hard)"></i>Hard</small></div>
+ </div>
+ <section class="recent"><h2>Recently solved</h2><div class="cards" id="cards"></div></section>
+</main>
+<script src="shared.js"></script><script>
+const P=DATA.problems,col={Easy:"var(--easy)",Medium:"var(--med)",Hard:"var(--hard)"},cnt=l=>P.filter(p=>p.difficulty==l).length;
+total.textContent=P.length;e.textContent=cnt("Easy");m.textContent=cnt("Medium");h.textContent=cnt("Hard");
+const pct=P.length/DATA.goal,C=2*Math.PI*42;
+ring.innerHTML=`<circle cx="50" cy="50" r="42" fill="none" stroke="rgba(246,231,211,.12)" stroke-width="3"/>
+<circle cx="50" cy="50" r="42" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C*pct} ${C}" transform="rotate(-90 50 50)"/>
+<text x="50" y="49" text-anchor="middle" fill="var(--ink)" font-family="Shippori Mincho" font-size="20">${Math.round(pct*100)}%</text>
+<text x="50" y="64" text-anchor="middle" fill="var(--muted)" font-family="Inter" font-size="8" letter-spacing="1">OF ${DATA.goal}</text>`;
+cards.innerHTML=[...P].reverse().slice(0,4).map(p=>`<div class="card"><span class="num">No. ${p.number}</span><p class="t">${p.title}</p><div class="meta"><span style="color:${col[p.difficulty]}">${p.difficulty}</span><span>${fmt(p.date)}</span></div></div>`).join("");
+</script></body></html>

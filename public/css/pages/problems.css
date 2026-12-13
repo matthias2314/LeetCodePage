@@ -1,0 +1,158 @@
+/* ==========================================================================
+   pages/problems.css — filters toolbar and the problems table
+   ========================================================================== */
+
+.problems-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.toolbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.toolbar-controls .select {
+  width: auto;
+  min-width: 9rem;
+}
+
+/* ---- Table: sits directly on the page, no card around it ----------------- */
+.problems-table .col-status {
+  width: 2rem;
+  padding-right: 0;
+}
+
+.problems-table .col-status .status {
+  display: inline-flex;
+}
+
+.problems-table .col-number {
+  width: 3rem;
+  color: var(--color-text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.problems-table .col-difficulty {
+  width: 7rem;
+}
+
+.problems-table .col-lang {
+  white-space: nowrap;
+}
+
+/* Tags as one quiet line of text instead of a row of grey boxes */
+.row-tags {
+  margin-top: 2px;
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+.problems-table .col-title {
+  min-width: 16rem;
+}
+
+.problems-table td.col-date {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.problems-table .col-notes,
+.problems-table .col-arrow {
+  width: 3rem;
+  text-align: center;
+}
+
+.problems-table .col-arrow {
+  color: var(--color-text-subtle);
+}
+
+/* ---- Rows --------------------------------------------------------------- */
+.problem-row {
+  transition: background-color var(--duration) var(--ease);
+}
+
+.problem-row:hover {
+  background-color: var(--color-hover);
+}
+
+/* Round the ends of the hover highlight */
+.problem-row td:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); }
+.problem-row td:last-child  { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+
+.row-link {
+  font-weight: 500;
+}
+
+/* The whole row is clickable through a JS handler in problems.js.
+   (An invisible ::after stretched over the row used to do this, but when the
+   browser doesn't treat the <tr> as its container, it covers the whole window
+   and every click opens a problem.) */
+.problem-row {
+  cursor: pointer;
+}
+
+.problem-row:hover .row-link {
+  color: var(--color-accent);
+}
+
+.problem-row:hover .col-arrow {
+  color: var(--color-accent);
+}
+
+.notes-link {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+}
+
+.notes-link:hover {
+  background-color: var(--color-surface-sunken);
+  color: var(--color-accent);
+}
+
+/* ---- Responsive: hide the less important columns on small screens -------- */
+@media (max-width: 1000px) {
+  .problems-table .col-rating,
+  .problems-table .col-date {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .problems-table .col-lang,
+  .problems-table .col-notes {
+    display: none;
+  }
+
+  .problems-table .col-title {
+    min-width: 0;
+  }
+
+  .toolbar-controls {
+    width: 100%;
+  }
+
+  .toolbar-controls .search-field {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .toolbar-controls > label:not(.search-field) {
+    flex: 1;
+  }
+
+  .toolbar-controls .select {
+    width: 100%;
+    min-width: 0;
+  }
+}

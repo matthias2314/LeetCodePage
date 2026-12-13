@@ -1,0 +1,217 @@
+/* ==========================================================================
+   pages/statistics.css — KPI row, chart cards, and the SVG chart styles
+   ========================================================================== */
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.kpi {
+  padding: var(--space-5);
+}
+
+/* 3-column grid: small cards take 1 column, wide cards take 2 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.chart-card-wide {
+  grid-column: span 2;
+}
+
+.chart svg {
+  width: 100%;
+  height: auto;
+}
+
+/* ---- Shared chart pieces (SVG is styled with fill/stroke, not color/background) ---- */
+.chart-grid line {
+  stroke: var(--color-border);
+  stroke-dasharray: 3 4;
+}
+
+.chart-axis {
+  fill: var(--color-text-subtle);
+  font-size: 11px;
+}
+
+.chart-value {
+  fill: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ---- Donut ----------------------------------------------------------------- */
+.donut-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.donut-layout .chart {
+  width: 11rem;
+}
+
+.donut-track {
+  fill: none;
+  stroke: var(--color-surface-sunken);
+}
+
+.donut-segment {
+  fill: none;
+  stroke: var(--level);
+  stroke-linecap: butt;
+  transition: stroke-width var(--duration) var(--ease);
+}
+
+.donut-segment:hover {
+  stroke-width: 26;
+}
+
+.donut-value {
+  fill: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 30px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.donut-label {
+  fill: var(--color-text-muted);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  font-size: var(--text-sm);
+}
+
+.legend-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto 3rem;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legend-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend-percent {
+  text-align: right;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.legend-inline {
+  flex-direction: row;
+  justify-content: center;
+  gap: var(--space-5);
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.legend-inline .legend-item {
+  display: inline-flex;
+}
+
+/* ---- Line chart -------------------------------------------------------------- */
+.chart-line {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart-dot {
+  fill: var(--color-surface);
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.area-stop-top {
+  stop-color: var(--color-accent);
+  stop-opacity: 0.22;
+}
+
+.area-stop-bottom {
+  stop-color: var(--color-accent);
+  stop-opacity: 0;
+}
+
+/* ---- Columns ------------------------------------------------------------------ */
+.chart-bar {
+  fill: var(--level);
+}
+
+/* ---- Topic bars (HTML) ------------------------------------------------------- */
+.topic-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.topic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42% 1.5rem;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.topic-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topic-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-sunken);
+  overflow: hidden;
+}
+
+.topic-fill {
+  display: block;
+  width: var(--value);
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--color-accent);
+}
+
+.topic-value {
+  text-align: right;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Responsive -------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chart-card-wide {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

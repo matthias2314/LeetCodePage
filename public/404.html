@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Served for any unknown URL, so resolve every relative link from the site root -->
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Page not found.">
+  <title>Not found · LeetCode Log</title>
+
+  <!-- Set the theme BEFORE the first paint, so dark mode never flashes white.
+       This must be inline and synchronous; it's the only inline script on purpose. -->
+  <script>
+    try {
+      const saved = localStorage.getItem("theme");
+      const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved === "dark" ? "night" : saved; // "dark" = the old 2-theme setting
+      document.documentElement.dataset.theme = theme ?? (prefersDark ? "night" : "light");
+    } catch {}
+  </script>
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho:wght@400;500;600;700&display=swap">
+
+  <!-- Styles: general → specific. Later files can override earlier ones. -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- type="module" scripts are deferred: they run after the HTML is parsed -->
+  <script type="module" src="js/pages/not-found.js"></script>
+</head>
+<body class="app" data-page="not-found">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Navigation rail (repeated on every page; aria-current marks this page).
+       On phones it becomes a bar at the bottom of the screen (layout.css). -->
+  <aside class="rail">
+    <a class="rail-brand" href="index.html" data-label="LeetCode Log"><span class="hanko" lang="ja" aria-hidden="true">進</span><span class="visually-hidden">LeetCode Log, home</span></a>
+    <nav class="rail-nav" aria-label="Main">
+      <a class="rail-link" href="index.html" data-label="Home"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#home"></use></svg><span class="visually-hidden">Home</span></a>
+      <a class="rail-link" href="problems.html" data-label="Problems"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#problems"></use></svg><span class="visually-hidden">Problems</span></a>
+      <a class="rail-link" href="notes.html" data-label="Notes"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#notes"></use></svg><span class="visually-hidden">Notes</span></a>
+      <a class="rail-link" href="statistics.html" data-label="Statistics"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#statistics"></use></svg><span class="visually-hidden">Statistics</span></a>
+    </nav>
+    <button class="rail-link rail-theme" type="button" data-theme-toggle data-label="Theme"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#sun"></use></svg></button>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="page">
+      <div class="card empty-state">
+        <h1 class="page-title">Page not found</h1>
+        <p>The page you were looking for doesn't exist.</p>
+        <p style="margin-top: var(--space-6)"><a class="btn btn-primary" href="index.html"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#home"></use></svg>Go home</a></p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast messages are added here by js/core/toast.js -->
+  <div class="toast-region" data-toast-region aria-live="polite"></div>
+</body>
+</html>

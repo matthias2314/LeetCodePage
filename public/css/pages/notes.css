@@ -1,0 +1,148 @@
+/* ==========================================================================
+   pages/notes.css — list on the left, preview on the right
+   ========================================================================== */
+
+.notes-layout {
+  display: grid;
+  grid-template-columns: 20rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.notes-sidebar {
+  position: sticky;
+  top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 3rem);
+  overflow: hidden;
+}
+
+.notes-search {
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.notes-search .search-field {
+  min-width: 0;
+}
+
+/* The list scrolls on its own; min-height: 0 lets the flex child shrink
+   below its content size (see css-notes: "min-height: 0 is the recurring fix"). */
+.notes-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-2);
+}
+
+.note-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  text-align: left;
+  transition: background-color var(--duration) var(--ease);
+}
+
+/* Coloured line on the left, in the difficulty colour */
+.note-item::before {
+  content: "";
+  position: absolute;
+  left: var(--space-2);
+  top: var(--space-3);
+  bottom: var(--space-3);
+  width: 3px;
+  border-radius: 3px;
+  background-color: var(--level);
+}
+
+.note-item:hover {
+  background-color: var(--color-surface-raised);
+}
+
+.note-item[aria-current="true"] {
+  background-color: var(--color-accent-soft);
+}
+
+.note-item-title {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-item-meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.note-item-level {
+  color: var(--level);
+}
+
+.note-item-date {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+.notes-empty {
+  padding: var(--space-6);
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* ---- Preview ------------------------------------------------------------- */
+.notes-preview {
+  min-height: 30rem;
+}
+
+.notes-preview-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.notes-preview-title {
+  font-size: var(--text-lg);
+}
+
+.notes-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.notes-preview-body {
+  padding: var(--space-6) var(--space-8) var(--space-8);
+}
+
+/* ---- Responsive ---------------------------------------------------------- */
+@media (max-width: 900px) {
+  .notes-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .notes-sidebar {
+    position: static;
+    max-height: 22rem;
+  }
+
+  .notes-preview-header,
+  .notes-preview-body {
+    padding-inline: var(--space-5);
+  }
+}

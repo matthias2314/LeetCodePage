@@ -1,0 +1,247 @@
+/* ==========================================================================
+   pages/problem-detail.css — shared by the three problems-detail-*.html pages
+   ========================================================================== */
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-bottom: var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.back-link:hover {
+  color: var(--color-accent);
+}
+
+.detail-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.detail-title {
+  font-size: var(--text-xl);
+}
+
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.detail-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* ---- Main area + aside --------------------------------------------------- */
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  align-items: start;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+/* On the Notes tab the aside also holds the solution code, so it's wider */
+.detail-layout-notes {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+}
+
+.detail-panel {
+  padding: var(--space-8);
+  min-height: 20rem;
+}
+
+.detail-aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  position: sticky;
+  top: var(--space-6);
+}
+
+.detail-layout-notes .detail-aside {
+  position: static;
+}
+
+/* ---- Submission metrics -------------------------------------------------- */
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.metric dt {
+  font-size: var(--text-xs);
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.metric dd {
+  margin-top: var(--space-1);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+}
+
+.metric-note {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* ---- Details list -------------------------------------------------------- */
+.details-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+}
+
+.detail-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.detail-row dt {
+  color: var(--color-text-muted);
+}
+
+.detail-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.aside-solution {
+  padding: var(--space-5);
+}
+
+/* ---- Solution: language tabs ------------------------------------------- */
+.lang-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: calc(var(--space-8) * -1) calc(var(--space-8) * -1) var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lang-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.lang-tab {
+  height: 1.875rem;
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  transition: color var(--duration) var(--ease), background-color var(--duration) var(--ease);
+}
+
+.lang-tab:hover {
+  color: var(--color-text);
+  background-color: var(--color-hover);
+}
+
+.lang-tab[aria-selected="true"] {
+  border-color: var(--color-border-strong);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text);
+}
+
+/* A language picked from "+ Add" but not saved yet: dashed outline */
+.lang-tab[data-draft] {
+  border-style: dashed;
+}
+
+/* While editing you can't switch language (you'd lose the text) */
+.is-editing .lang-tab:not([aria-selected="true"]) {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* "+ Add language" is a real <select> dressed as a quiet text button */
+.lang-add-select {
+  appearance: none;
+  height: 1.875rem;
+  padding: 0 var(--space-3);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: none;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.lang-add-select:hover,
+.lang-add-select:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  outline: none;
+}
+
+/* ---- Markdown editor ----------------------------------------------------- */
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.editor-textarea {
+  min-height: 26rem;
+}
+
+.editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* ---- Responsive ---------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .detail-layout,
+  .detail-layout-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail-aside {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .detail-panel {
+    padding: var(--space-5);
+  }
+
+  .lang-bar {
+    margin: calc(var(--space-5) * -1) calc(var(--space-5) * -1) var(--space-5);
+  }
+}

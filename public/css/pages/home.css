@@ -1,0 +1,276 @@
+/* ==========================================================================
+   pages/home.css — Home: the painting fills the right side, text floats on the left
+   ========================================================================== */
+
+/* ---- The painting --------------------------------------------------------- */
+.scene {
+  position: fixed;
+  inset: 0 0 0 var(--rail-width);
+  z-index: -1;
+  margin: 0;
+  pointer-events: none;
+}
+
+.scene img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 62%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 65%;
+  filter: var(--art-filter);
+  /* mask-image: where the gradient is transparent, the image is invisible.
+     This fades the painting's left edge into the page background. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 55%);
+  mask-image: linear-gradient(to right, transparent, #000 55%);
+}
+
+/* A soft warm glow around the sun (transparent at Night) */
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(40% 50% at 76% 42%, var(--art-glow), transparent 70%);
+}
+
+/* ---- Vertical Japanese text ---------------------------------------------- */
+.tate {
+  position: fixed;
+  top: var(--space-16);
+  right: var(--space-12);
+  writing-mode: vertical-rl; /* top-to-bottom, like traditional Japanese */
+  font-family: var(--font-heading);
+  font-size: 1.625rem;
+  letter-spacing: 0.5em;
+  color: var(--color-text);
+  /* A halo in the page colour keeps it readable over the blossoms */
+  text-shadow: 0 0 12px var(--color-bg), 0 0 4px var(--color-bg);
+}
+
+.tate span {
+  color: var(--color-accent);
+}
+
+/* ---- Text column -------------------------------------------------------- */
+.home {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 64rem;
+  padding: var(--space-16) var(--space-18) var(--space-10);
+}
+
+.home-greeting {
+  margin-top: var(--space-5);
+  font-size: var(--text-2xl);
+  line-height: 1.02;
+}
+
+/* A short brush-like stroke under the greeting: it marks the end of the
+   title so the space before the numbers reads as intentional, not empty. */
+.home-greeting::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: var(--space-8);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+}
+
+/* ---- Numbers ------------------------------------------------------------ */
+.home-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-8) var(--space-12);
+  margin-top: var(--space-16);
+}
+
+.home-stat-value {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-stat-total .home-stat-value {
+  font-size: clamp(4.5rem, 3rem + 3vw, 6rem);
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+}
+
+.home-stat .section-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* Progress ring: one circle as the track, one as the fill.
+   pathLength="100" lets the dash length be the percentage directly. */
+.goal-ring {
+  position: relative;
+  width: 6rem;
+  height: 6rem;
+}
+
+.goal-ring svg {
+  width: 100%;
+  height: 100%;
+  rotate: -90deg; /* start at 12 o'clock */
+}
+
+.goal-ring circle {
+  fill: none;
+  stroke-width: 3;
+}
+
+.goal-ring-track {
+  stroke: var(--color-border);
+}
+
+.goal-ring-fill {
+  stroke: var(--color-gold);
+  stroke-linecap: round;
+  stroke-dasharray: var(--value, 0) 100;
+  transition: stroke-dasharray 900ms var(--ease);
+}
+
+.goal-ring-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  line-height: 1.1;
+}
+
+.goal-ring-text small {
+  font-family: var(--font-body);
+  font-size: 0.5625rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ---- Recently solved: glass cards along the bottom ---------------------- */
+.home-recent {
+  margin-top: auto;
+  padding-top: var(--space-12);
+}
+
+.home-recent-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+  max-width: 58rem;
+}
+
+.home-recent-all {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.home-recent-all:hover {
+  color: var(--color-accent);
+}
+
+.recent-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  max-width: 58rem;
+}
+
+.recent-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 9.5rem;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+}
+
+.recent-card:hover {
+  transform: translateY(-3px);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong), var(--shadow-md);
+}
+
+.recent-card-number {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  color: var(--color-gold);
+}
+
+.recent-card-title {
+  margin-top: var(--space-5);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* The whole card is clickable: the link's ::after covers the card.
+   (Safe here: the card is position: relative, a normal block.) */
+.recent-card-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.recent-card-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.recent-card-meta .level-text {
+  font-size: var(--text-xs);
+}
+
+.recent-card-meta .level-text .dot {
+  display: none;
+}
+
+/* ---- Responsive ---------------------------------------------------------- */
+@media (max-width: 1200px) {
+  .recent-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .scene img {
+    width: 100%;
+    opacity: 0.35;
+    -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 80%);
+    mask-image: linear-gradient(to bottom, #000 20%, transparent 80%);
+  }
+
+  .tate {
+    display: none;
+  }
+
+  .home {
+    padding: var(--space-10) var(--space-5);
+  }
+}
+
+@media (max-width: 760px) {
+  .scene {
+    left: 0;
+  }
+}

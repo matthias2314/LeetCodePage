@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Problem notes.">
+  <title>Notes · LeetCode Log</title>
+
+  <!-- Set the theme BEFORE the first paint, so dark mode never flashes white.
+       This must be inline and synchronous; it's the only inline script on purpose. -->
+  <script>
+    try {
+      const saved = localStorage.getItem("theme");
+      const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved === "dark" ? "night" : saved; // "dark" = the old 2-theme setting
+      document.documentElement.dataset.theme = theme ?? (prefersDark ? "night" : "light");
+    } catch {}
+  </script>
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho:wght@400;500;600;700&display=swap">
+
+  <!-- Styles: general → specific. Later files can override earlier ones. -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/problem-detail.css">
+
+  <!-- type="module" scripts are deferred: they run after the HTML is parsed -->
+  <script type="module" src="js/pages/problem-detail.js"></script>
+</head>
+<body class="app" data-page="problem-detail" data-tab="notes">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Navigation rail (repeated on every page; aria-current marks this page).
+       On phones it becomes a bar at the bottom of the screen (layout.css). -->
+  <aside class="rail">
+    <a class="rail-brand" href="index.html" data-label="LeetCode Log"><span class="hanko" lang="ja" aria-hidden="true">進</span><span class="visually-hidden">LeetCode Log, home</span></a>
+    <nav class="rail-nav" aria-label="Main">
+      <a class="rail-link" href="index.html" data-label="Home"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#home"></use></svg><span class="visually-hidden">Home</span></a>
+      <a class="rail-link" href="problems.html" data-label="Problems" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#problems"></use></svg><span class="visually-hidden">Problems</span></a>
+      <a class="rail-link" href="notes.html" data-label="Notes"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#notes"></use></svg><span class="visually-hidden">Notes</span></a>
+      <a class="rail-link" href="statistics.html" data-label="Statistics"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#statistics"></use></svg><span class="visually-hidden">Statistics</span></a>
+    </nav>
+    <button class="rail-link rail-theme" type="button" data-theme-toggle data-label="Theme"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#sun"></use></svg></button>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="page detail-page">
+      <a class="back-link" href="problems.html"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-left"></use></svg>Back to problems</a>
+
+      <header class="detail-header">
+        <div class="detail-heading">
+          <h1 class="detail-title" data-title><span class="skeleton" style="width: 14rem; height: 1.6rem"></span></h1>
+          <div class="detail-meta" data-meta></div>
+        </div>
+        <div class="detail-actions">
+          <a class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer" data-leetcode-link>
+            LeetCode<svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons/sprite.svg#external"></use></svg>
+          </a>
+          <button class="btn btn-primary btn-sm" type="button" data-edit-button>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons/sprite.svg#edit"></use></svg>Edit
+          </button>
+        </div>
+      </header>
+
+      <!-- Tabs are real links between three pages. JS adds ?id=… to each href. -->
+      <nav class="tabs" aria-label="Problem sections">
+        <a class="tab" href="problems-detail-description.html" data-tab-link="description">Description</a>
+        <a class="tab" href="problems-detail-solution.html" data-tab-link="solution">Solution</a>
+        <a class="tab" href="problems-detail-notes.html" data-tab-link="notes" aria-current="page">Notes</a>
+      </nav>
+
+      <div class="detail-layout detail-layout-notes">
+        <article class="card detail-panel" aria-live="polite">
+          <div class="prose" data-content>
+            <span class="skeleton" style="width: 40%"></span><br>
+            <span class="skeleton" style="width: 90%"></span><br>
+            <span class="skeleton" style="width: 75%"></span>
+          </div>
+
+          <!-- Markdown editor, shown when "Edit" is pressed -->
+          <form class="editor" data-editor hidden>
+            <label class="field">
+              <span class="field-label">Editing <code data-editor-file>notes.md</code> (Markdown)</span>
+              <textarea class="textarea textarea-code editor-textarea" name="markdown" spellcheck="false"></textarea>
+            </label>
+            <div class="editor-actions">
+              <button class="btn btn-secondary" type="button" data-cancel-edit>Cancel</button>
+              <button class="btn btn-primary" type="submit">Save</button>
+            </div>
+          </form>
+        </article>
+
+        <aside class="detail-aside">
+          <section class="card card-padded" aria-labelledby="metrics-title">
+            <h2 class="card-title" id="metrics-title">Submission</h2>
+            <dl class="metrics" data-metrics></dl>
+          </section>
+
+          <section class="card card-padded" aria-labelledby="details-title">
+            <h2 class="card-title" id="details-title">Details</h2>
+            <dl class="details-list" data-details></dl>
+          </section>
+        <!-- Notes tab only: the solution next to the notes, like the mockup -->
+        <section class="card aside-solution" aria-labelledby="aside-solution-title">
+          <h2 class="card-title" id="aside-solution-title">Solution</h2>
+          <div class="prose" data-aside-solution></div>
+        </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast messages are added here by js/core/toast.js -->
+  <div class="toast-region" data-toast-region aria-live="polite"></div>
+</body>
+</html>

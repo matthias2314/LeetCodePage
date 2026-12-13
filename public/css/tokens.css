@@ -1,0 +1,208 @@
+/* ==========================================================================
+   tokens.css — design tokens (the single source of truth for the look)
+   --------------------------------------------------------------------------
+   Every colour, size and font in the site comes from a variable defined here.
+   Components never hard-code a colour; they use var(--color-...).
+
+   Three themes, all using the SAME variable names:
+     :root                       Day   — warm cream paper
+     :root[data-theme="dusk"]    Dusk  — espresso brown, sunset painting
+     :root[data-theme="night"]   Night — ink black, moonlit painting
+   JS only changes that one attribute (js/core/theme.js).
+   To drop a theme later: delete its block here and its name in theme.js.
+   ========================================================================== */
+
+:root {
+  /* ---- Colour: surfaces ------------------------------------------------ */
+  --color-bg: #f2e6d6;              /* warm cream paper */
+  --color-bg-glow: #f8eee2;         /* lighter corner of the background gradient */
+  --color-surface: rgba(250, 243, 234, 0.72);       /* glass cards */
+  --color-surface-raised: #fbf6ef;  /* inputs, dialogs, menus */
+  --color-surface-sunken: rgba(42, 29, 20, 0.06);   /* tracks, segmented controls */
+  --color-border: rgba(42, 29, 20, 0.11);
+  --color-border-strong: rgba(42, 29, 20, 0.22);
+  --color-hover: rgba(42, 29, 20, 0.05);
+
+  /* ---- Colour: text ---------------------------------------------------- */
+  --color-text: #2a1d14;
+  --color-text-muted: #85705d;
+  --color-text-subtle: #a8937f;
+
+  /* ---- Colour: brand --------------------------------------------------- */
+  --color-accent: #c8432b;          /* vermillion (torii, hanko) */
+  --color-accent-hover: #b03822;
+  --color-accent-soft: rgba(200, 67, 43, 0.12);
+  --color-on-accent: #ffffff;
+  --color-gold: #b06c2a;            /* small labels, rings, numbers */
+
+  /* ---- Colour: difficulty ---------------------------------------------- */
+  --color-easy: #3f8a62;
+  --color-easy-soft: rgba(63, 138, 98, 0.14);
+  --color-medium: #c58a2a;
+  --color-medium-soft: rgba(197, 138, 42, 0.16);
+  --color-hard: #b73f2f;
+  --color-hard-soft: rgba(183, 63, 47, 0.13);
+
+  /* ---- Colour: code (syntax highlighting) ------------------------------ */
+  --code-bg: rgba(255, 250, 243, 0.6);
+  --code-text: #2b2118;
+  --code-comment: #a08d7a;
+  --code-keyword: #b03822;
+  --code-string: #3f7f5a;
+  --code-number: #b07415;
+  --code-function: #2f5f8a;
+  --code-type: #7a4f9a;
+
+  /* ---- The painting: how it's tinted in this theme --------------------- */
+  --art-filter: saturate(1.1) sepia(0.12);
+  --art-glow: rgba(232, 140, 90, 0.12);
+
+  /* ---- Typography ------------------------------------------------------ */
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Shippori Mincho", "Noto Serif JP", "Hiragino Mincho ProN", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.8125rem;  /* 13px */
+  --text-base: 0.9375rem;/* 15px */
+  --text-md: 1.0625rem;  /* 17px */
+  --text-lg: 1.375rem;   /* 22px */
+  --text-xl: 2.25rem;    /* 36px */
+  --text-2xl: clamp(2.75rem, 1.6rem + 3.4vw, 4.75rem); /* fluid page hero */
+
+  /* Small uppercase labels ("RECENTLY SOLVED") */
+  --label-size: 0.6875rem;
+  --label-spacing: 0.28em;
+
+  /* ---- Spacing (4px scale) --------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-18: 4.5rem;
+
+  /* ---- Shape & depth --------------------------------------------------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(60, 35, 15, 0.05);
+  --shadow-md: 0 8px 30px rgba(60, 35, 15, 0.08);
+  --shadow-lg: 0 24px 60px rgba(60, 35, 15, 0.18);
+  --glass-blur: blur(14px);
+
+  /* ---- Layout ---------------------------------------------------------- */
+  --rail-width: 76px;
+  --content-max: 1180px;
+  --topbar-height: 60px;
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 160ms;
+
+  /* Tells the browser to style scrollbars, form controls, etc. for light */
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   Dusk — warm dark: espresso, amber, the painting at sunset
+   ========================================================================== */
+:root[data-theme="dusk"] {
+  --color-bg: #1c120c;
+  --color-bg-glow: #2c1b10;
+  --color-surface: rgba(52, 33, 22, 0.55);
+  --color-surface-raised: #2a1b12;
+  --color-surface-sunken: rgba(246, 231, 211, 0.06);
+  --color-border: rgba(246, 231, 211, 0.12);
+  --color-border-strong: rgba(246, 231, 211, 0.22);
+  --color-hover: rgba(246, 231, 211, 0.05);
+
+  --color-text: #f6e7d3;
+  --color-text-muted: #b09a83;
+  --color-text-subtle: #7f6b58;
+
+  --color-accent: #e8643f;
+  --color-accent-hover: #f07a56;
+  --color-accent-soft: rgba(232, 100, 63, 0.16);
+  --color-gold: #e9a55b;
+
+  --color-easy: #8fc79a;
+  --color-easy-soft: rgba(143, 199, 154, 0.14);
+  --color-medium: #f0b85a;
+  --color-medium-soft: rgba(240, 184, 90, 0.14);
+  --color-hard: #ef7a5e;
+  --color-hard-soft: rgba(239, 122, 94, 0.15);
+
+  --code-bg: rgba(20, 12, 8, 0.55);
+  --code-text: #f1e2cd;
+  --code-comment: #8a7360;
+  --code-keyword: #f0896b;
+  --code-string: #a8d2a5;
+  --code-number: #f0c070;
+  --code-function: #e9b27a;
+  --code-type: #d6a3c8;
+
+  --art-filter: sepia(0.55) saturate(1.5) brightness(0.46) contrast(1.2) hue-rotate(-10deg);
+  --art-glow: rgba(240, 120, 60, 0.22);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Night — ink black, gold, the painting inverted into moonlight
+   ========================================================================== */
+:root[data-theme="night"] {
+  --color-bg: #0e0e0d;
+  --color-bg-glow: #161614;
+  --color-surface: rgba(30, 29, 27, 0.55);
+  --color-surface-raised: #1d1c1a;
+  --color-surface-sunken: rgba(239, 232, 218, 0.06);
+  --color-border: rgba(239, 232, 218, 0.12);
+  --color-border-strong: rgba(239, 232, 218, 0.22);
+  --color-hover: rgba(239, 232, 218, 0.05);
+
+  --color-text: #efe8da;
+  --color-text-muted: #8f887b;
+  --color-text-subtle: #67625a;
+
+  --color-accent: #d9573c;
+  --color-accent-hover: #e66d52;
+  --color-accent-soft: rgba(217, 87, 60, 0.16);
+  --color-gold: #c9a46a;
+
+  --color-easy: #6fbf94;
+  --color-easy-soft: rgba(111, 191, 148, 0.14);
+  --color-medium: #e0b45c;
+  --color-medium-soft: rgba(224, 180, 92, 0.14);
+  --color-hard: #e0715f;
+  --color-hard-soft: rgba(224, 113, 95, 0.15);
+
+  --code-bg: rgba(8, 8, 7, 0.55);
+  --code-text: #e8e1d3;
+  --code-comment: #6f6a62;
+  --code-keyword: #ee8a72;
+  --code-string: #8cc79f;
+  --code-number: #e6b566;
+  --code-function: #c9a46a;
+  --code-type: #c2a0de;
+
+  --art-filter: invert(0.92) hue-rotate(180deg) saturate(0.8) brightness(0.75) contrast(1.05);
+  --art-glow: transparent;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6);
+
+  color-scheme: dark;
+}

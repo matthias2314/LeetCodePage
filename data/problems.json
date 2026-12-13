@@ -1,0 +1,259 @@
+{
+  "goal": 50,
+  "problems": [
+    {
+      "id": "two-sum",
+      "number": 1,
+      "title": "Two Sum",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Hash Table"
+      ],
+      "status": "solved",
+      "myRating": 1,
+      "language": "python",
+      "runtime": "72 ms",
+      "memory": "17.4 MB",
+      "beats": 80.7,
+      "solvedAt": "2026-07-03",
+      "url": "https://leetcode.com/problems/two-sum/"
+    },
+    {
+      "id": "add-two-numbers",
+      "number": 2,
+      "title": "Add Two Numbers",
+      "difficulty": "Medium",
+      "tags": [
+        "Linked List",
+        "Math"
+      ],
+      "status": "solved",
+      "myRating": 3,
+      "language": "python",
+      "runtime": "58 ms",
+      "memory": "17.6 MB",
+      "beats": 71.2,
+      "solvedAt": "2026-07-09",
+      "url": "https://leetcode.com/problems/add-two-numbers/"
+    },
+    {
+      "id": "longest-substring-without-repeating-characters",
+      "number": 3,
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Sliding Window",
+        "Hash Table"
+      ],
+      "status": "solved",
+      "myRating": 3,
+      "language": "python",
+      "runtime": "49 ms",
+      "memory": "17.0 MB",
+      "beats": 88.4,
+      "solvedAt": "2026-07-21",
+      "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+    },
+    {
+      "id": "median-of-two-sorted-arrays",
+      "number": 4,
+      "title": "Median of Two Sorted Arrays",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Binary Search"
+      ],
+      "status": "attempted",
+      "myRating": 5,
+      "language": "python",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-08-02",
+      "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/"
+    },
+    {
+      "id": "zigzag-conversion",
+      "number": 6,
+      "title": "Zigzag Conversion",
+      "difficulty": "Medium",
+      "tags": [
+        "String"
+      ],
+      "status": "solved",
+      "myRating": 2,
+      "language": "python",
+      "runtime": "41 ms",
+      "memory": "16.9 MB",
+      "beats": 93.0,
+      "solvedAt": "2026-08-10",
+      "url": "https://leetcode.com/problems/zigzag-conversion/"
+    },
+    {
+      "id": "reverse-integer",
+      "number": 7,
+      "title": "Reverse Integer",
+      "difficulty": "Medium",
+      "tags": [
+        "Math"
+      ],
+      "status": "solved",
+      "myRating": 2,
+      "language": "python",
+      "runtime": "33 ms",
+      "memory": "16.5 MB",
+      "beats": 90.1,
+      "solvedAt": "2026-08-14",
+      "url": "https://leetcode.com/problems/reverse-integer/"
+    },
+    {
+      "id": "palindrome-number",
+      "number": 9,
+      "title": "Palindrome Number",
+      "difficulty": "Easy",
+      "tags": [
+        "Math"
+      ],
+      "status": "solved",
+      "myRating": 1,
+      "language": "python",
+      "runtime": "45 ms",
+      "memory": "16.6 MB",
+      "beats": 75.3,
+      "solvedAt": "2026-08-20",
+      "url": "https://leetcode.com/problems/palindrome-number/"
+    },
+    {
+      "id": "container-with-most-water",
+      "number": 11,
+      "title": "Container With Most Water",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Greedy"
+      ],
+      "status": "solved",
+      "myRating": 3,
+      "language": "python",
+      "runtime": "98 ms",
+      "memory": "29.1 MB",
+      "beats": 64.5,
+      "solvedAt": "2026-09-04",
+      "url": "https://leetcode.com/problems/container-with-most-water/"
+    },
+    {
+      "id": "valid-parentheses",
+      "number": 20,
+      "title": "Valid Parentheses",
+      "difficulty": "Easy",
+      "tags": [
+        "String",
+        "Stack"
+      ],
+      "status": "solved",
+      "myRating": 1,
+      "language": "python",
+      "runtime": "31 ms",
+      "memory": "16.4 MB",
+      "beats": 91.8,
+      "solvedAt": "2026-09-12",
+      "url": "https://leetcode.com/problems/valid-parentheses/"
+    },
+    {
+      "id": "merge-two-sorted-lists",
+      "number": 21,
+      "title": "Merge Two Sorted Lists",
+      "difficulty": "Easy",
+      "tags": [
+        "Linked List",
+        "Recursion"
+      ],
+      "status": "solved",
+      "myRating": 2,
+      "language": "python",
+      "runtime": "36 ms",
+      "memory": "16.5 MB",
+      "beats": 85.0,
+      "solvedAt": "2026-09-25",
+      "url": "https://leetcode.com/problems/merge-two-sorted-lists/"
+    },
+    {
+      "id": "trapping-rain-water",
+      "number": 42,
+      "title": "Trapping Rain Water",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Dynamic Programming",
+        "Stack"
+      ],
+      "status": "solved",
+      "myRating": 4,
+      "language": "python",
+      "runtime": "88 ms",
+      "memory": "18.2 MB",
+      "beats": 72.6,
+      "solvedAt": "2026-10-18",
+      "url": "https://leetcode.com/problems/trapping-rain-water/"
+    },
+    {
+      "id": "climbing-stairs",
+      "number": 70,
+      "title": "Climbing Stairs",
+      "difficulty": "Easy",
+      "tags": [
+        "Dynamic Programming",
+        "Math"
+      ],
+      "status": "solved",
+      "myRating": 1,
+      "language": "python",
+      "runtime": "29 ms",
+      "memory": "16.3 MB",
+      "beats": 95.2,
+      "solvedAt": "2026-11-02",
+      "url": "https://leetcode.com/problems/climbing-stairs/"
+    },
+    {
+      "id": "best-time-to-buy-and-sell-stock",
+      "number": 121,
+      "title": "Best Time to Buy and Sell Stock",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Dynamic Programming"
+      ],
+      "status": "solved",
+      "myRating": 2,
+      "language": "python",
+      "runtime": "742 ms",
+      "memory": "27.2 MB",
+      "beats": 78.9,
+      "solvedAt": "2026-11-20",
+      "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+    },
+    {
+      "id": "number-of-islands",
+      "number": 200,
+      "title": "Number of Islands",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Depth-First Search",
+        "Matrix"
+      ],
+      "status": "solved",
+      "myRating": 3,
+      "language": "python",
+      "runtime": "236 ms",
+      "memory": "19.3 MB",
+      "beats": 69.4,
+      "solvedAt": "2026-12-05",
+      "url": "https://leetcode.com/problems/number-of-islands/"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Concept A · Washi editorial</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f3eee4;--ink:#1c1a17;--muted:#7b756b;--line:#d9d0bf;--red:#c8432b;--easy:#3b7d5c;--med:#c08a2e;--hard:#b23a2e}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,sans-serif;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .18 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+.serif{font-family:"Shippori Mincho",serif}
+/* top bar instead of sidebar */
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 56px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;font-family:"Shippori Mincho";font-size:18px}
+.hanko{display:grid;place-items:center;width:30px;height:30px;background:var(--red);color:#fff;border-radius:4px;font-family:"Shippori Mincho";font-weight:700;font-size:17px}
+nav{display:flex;gap:36px;font-size:13px;letter-spacing:.04em}nav a{color:var(--muted);padding:4px 0}
+nav a.on{color:var(--ink);border-bottom:1.5px solid var(--red)}
+.tools{font-size:13px;color:var(--muted)}
+main{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;padding:56px 56px 40px;max-width:1440px;margin:auto}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:"Shippori Mincho";font-weight:500;font-size:64px;line-height:1.05;margin-top:14px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--red)}
+.big{display:flex;align-items:flex-end;gap:28px;margin-top:44px;padding-top:28px;border-top:1px solid var(--ink)}
+.big .n{font-family:"Shippori Mincho";font-size:150px;line-height:.78;letter-spacing:-.04em}
+.big .of{color:var(--muted);font-size:14px;padding-bottom:6px}
+.big .of b{display:block;color:var(--ink);font:500 22px "Shippori Mincho"}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border-top:1px solid var(--line)}
+.levels div{padding:18px 20px 0 0;border-right:1px solid var(--line)}.levels div+div{padding-left:20px}.levels div:last-child{border:0}
+.levels small{font-size:11px;color:var(--muted);letter-spacing:.12em}.levels p{font:400 34px "Shippori Mincho";margin-top:4px}
+.levels span{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
+.list{margin-top:44px}.list h2{display:flex;justify-content:space-between;font:500 11px Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:70px 1fr auto 70px;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .num{font:400 22px "Shippori Mincho";color:var(--muted)}.row .t{font-size:15px;font-weight:500}.row .d{font-size:12px}.row .dt{font-size:12px;color:var(--muted);text-align:right}
+/* right: arched painting + vertical text */
+.art{position:relative;display:flex;gap:28px;justify-content:flex-end}
+.arch{width:min(440px,100%);aspect-ratio:3/4.4;border-radius:999px 999px 6px 6px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(60,40,20,.35)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:60% 60%}
+.tate{writing-mode:vertical-rl;font:500 30px "Shippori Mincho";letter-spacing:.35em;color:var(--ink)}
+.tate small{display:block;font-size:12px;letter-spacing:.3em;color:var(--red);margin-top:18px}
+.quote{position:absolute;left:0;bottom:30px;max-width:200px;font:italic 15px/1.6 "Shippori Mincho";color:var(--muted)}
+</style></head><body>
+<header><a class="brand" href="#"><span class="hanko">進</span>LeetCode Log</a>
+<nav><a class="on">Home</a><a>Problems</a><a>Notes</a><a>Statistics</a></nav><span class="tools">◐ &nbsp;Dark</span></header>
+<main>
+ <section>
+  <p class="eyebrow">Saturday · December 12</p>
+  <h1>Good afternoon,<br>Matthias<em>.</em></h1>
+  <div class="big"><span class="n" id="total"></span><p class="of">problems solved<b id="goal"></b></p></div>
+  <div class="levels" id="levels"></div>
+  <div class="list"><h2><span>Recently solved</span><span>View all →</span></h2><div id="rows"></div></div>
+ </section>
+ <aside class="art">
+  <div class="arch"><img src="../assets/images/mount-fuji.webp" alt=""></div>
+  <p class="tate">一日一歩<small>ICHI NICHI IPPO</small></p>
+ </aside>
+</main>
+<script src="shared.js"></script><script>
+const P=DATA.problems,c={Easy:"var(--easy)",Medium:"var(--med)",Hard:"var(--hard)"};
+total.textContent=P.length;goal.textContent=`${Math.round(P.length/DATA.goal*100)}% of ${DATA.goal}`;
+levels.innerHTML=["Easy","Medium","Hard"].map((l,i)=>`<div><small>0${i+1} — ${l.toUpperCase()}</small><p><span style="background:${c[l]}"></span>${P.filter(p=>p.difficulty==l).length}</p></div>`).join("");
+rows.innerHTML=[...P].reverse().slice(0,4).map(p=>`<div class="row"><span class="num">${p.number}</span><span class="t">${p.title}</span><span class="d" style="color:${c[p.difficulty]}">${p.difficulty}</span><span class="dt">${fmt(p.date)}</span></div>`).join("");
+</script></body></html>
