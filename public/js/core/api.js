@@ -69,6 +69,13 @@ export function updateSolution(id, language, markdown) {
     : gh.updateSolution(id, language, markdown);
 }
 
+/** Set your personal rating: 1-5, or null to clear it. */
+export function updateRating(id, rating) {
+  return MODE === "server"
+    ? request(`/problems/${encodeURIComponent(id)}/rating`, { method: "PUT", body: { rating } })
+    : gh.updateRating(id, rating);
+}
+
 // ===========================================================================
 // Server mode: the Flask API
 // ===========================================================================
@@ -221,6 +228,18 @@ const gh = {
     }, `${markdown.trim() ? "Update" : "Remove"} ${LANGUAGES[language]} solution: ${id}`);
 
     return { ok: true, language, languages };
+  },
+
+  async updateRating(id, rating) {
+    if (rating !== null && !(Number.isInteger(rating) && rating >= 1 && rating <= 5)) {
+      throw new ApiError("Rating must be a whole number from 1 to 5.", 400);
+    }
+    await commitFiles(async () => {
+      const index = await readIndex();
+      findProblem(index, id).myRating = rating;
+      return { [INDEX]: formatIndex(index) };
+    }, `Rate ${id}: ${rating ?? "none"}`);
+    return { ok: true, rating };
   },
 };
 

@@ -14,6 +14,7 @@ API
   POST /api/problems                         -> create a problem (folder + .md files)
   PUT  /api/problems/<id>/content/<section>  -> overwrite description | notes
   PUT  /api/problems/<id>/solutions/<lang>   -> save the solution in one language
+  PUT  /api/problems/<id>/rating             -> set your rating (1-5 or null)
                                                (empty text removes that language)
 """
 from __future__ import annotations
@@ -383,6 +384,22 @@ def update_solution(problem_id: str, language: str):
         write_index(index)
 
     return jsonify(ok=True, language=language, languages=list(read_solutions(problem)))
+
+
+@app.put("/api/problems/<problem_id>/rating")
+def update_rating(problem_id: str):
+    """Set your personal rating (1-5), or null to clear it."""
+    payload = request.get_json(silent=True) or {}
+    rating = payload.get("rating")
+    if rating is not None and (not isinstance(rating, int) or isinstance(rating, bool) or not 1 <= rating <= 5):
+        raise ApiError("Rating must be a whole number from 1 to 5, or null.")
+
+    with write_lock:
+        index = read_index()
+        find_problem(index, problem_id)["myRating"] = rating
+        write_index(index)
+
+    return jsonify(ok=True, rating=rating)
 
 
 # ---------------------------------------------------------------------------

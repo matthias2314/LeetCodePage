@@ -27,6 +27,8 @@ jobs:
       - name: Fetch from LeetCode
         env:
           LEETCODE_USERNAME: ${{ vars.LEETCODE_USERNAME }}
+          # Optional: lets the sync read your runtimes, memory and code (Settings → Secrets → Actions)
+          LEETCODE_SESSION: ${{ secrets.LEETCODE_SESSION }}
         run: python scripts/sync_leetcode.py
 
       - name: Commit if something changed

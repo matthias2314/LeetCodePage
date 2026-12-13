@@ -12,14 +12,14 @@
  * Each language is its own file: data/problems/<id>/solutions/<lang>.md
  */
 import { initApp } from "../core/app.js";
-import { getProblem, updateSection, updateSolution } from "../core/api.js";
+import { canEdit, getProblem, updateRating, updateSection, updateSolution } from "../core/api.js";
 import { $, $$, el } from "../core/dom.js";
 import { formatDate } from "../core/format.js";
 import { DEFAULT_LANGUAGE, LANGUAGES, languageLabel, problemLanguages } from "../core/languages.js";
 import { languageChips } from "../components/problem-ui.js";
 import { renderMarkdown } from "../core/markdown.js";
 import { showToast } from "../core/toast.js";
-import { difficultyBadge, ratingBars, statusLabel, tagList } from "../components/problem-ui.js";
+import { difficultyBadge, ratingBars, ratingPicker, statusLabel, tagList } from "../components/problem-ui.js";
 
 initApp();
 
@@ -75,7 +75,17 @@ function renderHeader() {
   $("[data-leetcode-link]").href = problem.url;
 }
 
-function renderAside() {
+/**
+ * Runtime / Memory of ONE language: the one open on the Solution tab,
+ * otherwise the main one (C first). The daily sync stores your best
+ * numbers per language in problem.stats; older problems have one
+ * problem.runtime / problem.memory, shown when there are no stats.
+ */
+function renderMetrics() {
+  const lang = tab === "solution" ? language : pickLanguage(language);
+  const stats = problem.stats?.[lang];
+  const beats = (value) => (value != null ? `Beats ${value}%` : null);
+
   // <dl> = description list: pairs of <dt> (term) and <dd> (value)
   const metric = (label, value, note) =>
     el("div", { class: "metric" },
@@ -83,10 +93,43 @@ function renderAside() {
       el("dd", {}, value || "—", note ? el("span", { class: "metric-note" }, note) : null),
     );
 
-  $("[data-metrics]").replaceChildren(
-    metric("Runtime", problem.runtime, problem.beats != null ? `Beats ${problem.beats}%` : null),
-    metric("Memory", problem.memory),
-  );
+  const box = $("[data-metrics]");
+  if (stats) {
+    box.replaceChildren(
+      metric(`Best runtime · ${languageLabel(lang)}`, stats.runtime, beats(stats.runtimeBeats)),
+      metric(`Best memory · ${languageLabel(lang)}`, stats.memory, beats(stats.memoryBeats)),
+    );
+  } else {
+    box.replaceChildren(
+      metric("Runtime", problem.runtime, beats(problem.beats)),
+      metric("Memory", problem.memory),
+    );
+  }
+}
+
+/** Your rating: clickable bars when you can edit, plain bars for visitors. */
+function ratingRow() {
+  const text = (rating) => (rating ? `${rating}/5` : "Not rated");
+  if (!canEdit()) {
+    return el("span", { class: "detail-rating" }, ratingBars(problem.myRating), text(problem.myRating));
+  }
+  const label = el("span", {}, text(problem.myRating));
+  const picker = ratingPicker(problem.myRating, async (rating) => {
+    try {
+      await updateRating(problem.id, rating);
+      problem.myRating = rating;
+      label.textContent = text(rating);
+      showToast(rating ? `Rated ${rating}/5` : "Rating cleared");
+    } catch (error) {
+      showToast(error.message, { type: "error" });
+      throw error; // the picker puts the old value back
+    }
+  });
+  return el("span", { class: "detail-rating" }, picker, label);
+}
+
+function renderAside() {
+  renderMetrics();
 
   const written = Object.keys(content.solutions ?? {});
   const detail = (label, value) => el("div", { class: "detail-row" }, el("dt", {}, label), el("dd", {}, value));
@@ -94,7 +137,7 @@ function renderAside() {
     detail("Status", statusLabel(problem.status)),
     detail("Date", formatDate(problem.solvedAt)),
     detail("Languages", languageChips(problem, written)),
-    detail("My rating", el("span", { class: "detail-rating" }, ratingBars(problem.myRating), problem.myRating ? `${problem.myRating}/5` : "Not rated")),
+    detail("My rating", ratingRow()),
   );
 
   const asideSolution = document.querySelector("[data-aside-solution]");
@@ -116,6 +159,7 @@ function pickLanguage(wanted) {
 
 function renderSolution() {
   renderLanguageBar();
+  renderMetrics();
   const solvedHere = (problem.solvedLanguages ?? []).includes(language);
   renderMarkdown(contentBox, content.solutions[language], {
     emptyText: solvedHere

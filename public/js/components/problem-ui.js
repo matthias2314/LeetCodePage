@@ -32,6 +32,47 @@ export function ratingBars(rating, max = 5) {
   return el("span", { class: "rating", role: "img", "aria-label": label, title: rating ? `${rating}/${max}` : label }, bars);
 }
 
+/**
+ * The same 5 bars, but each one is a button (only shown to you when you can edit).
+ * Clicking bar N sets the rating to N; clicking the current rating clears it.
+ * onPick(rating) must return a Promise; the bars show the new value right away
+ * and go back if saving fails.
+ */
+export function ratingPicker(rating, onPick, max = 5) {
+  let current = rating ?? 0;
+  const bars = Array.from({ length: max }, (_, i) =>
+    el("button", {
+      class: "rating-bar rating-button",
+      type: "button",
+      "aria-label": `Rate ${i + 1} of ${max}`,
+      title: `${i + 1}/${max}`,
+      onclick: async () => {
+        const previous = current;
+        const next = i + 1 === current ? 0 : i + 1;
+        paint(next);
+        picker.classList.add("is-saving");
+        try {
+          await onPick(next || null);
+        } catch {
+          paint(previous);
+        } finally {
+          picker.classList.remove("is-saving");
+        }
+      },
+    }),
+  );
+  const picker = el("span", { class: "rating rating-picker", role: "group", "aria-label": "My rating" }, bars);
+  const paint = (value) => {
+    current = value;
+    bars.forEach((bar, i) => {
+      bar.classList.toggle("is-filled", i < value);
+      bar.setAttribute("aria-pressed", String(i < value));
+    });
+  };
+  paint(current);
+  return picker;
+}
+
 /** Solved ✓ / Attempted ◔ */
 export function statusLabel(status) {
   const solved = status === "solved";
