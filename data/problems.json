@@ -18,13 +18,35 @@
       "beats": null,
       "solvedAt": "2026-08-21",
       "url": "https://leetcode.com/problems/two-sum/",
-      "languages": [],
+      "languages": [
+        "c",
+        "python"
+      ],
       "hasNotes": false,
       "notesUpdatedAt": "2026-12-13T22:45:06.211Z",
       "syncedFromLeetCode": true,
       "solvedLanguages": [
-        "c"
-      ]
+        "c",
+        "python"
+      ],
+      "stats": {
+        "c": {
+          "runtime": "99 ms",
+          "runtimeBeats": 79.0,
+          "runtimeSubmission": "2115576137",
+          "memory": "9.2 MB",
+          "memoryBeats": 39.5,
+          "memorySubmission": "2115579152"
+        },
+        "python": {
+          "runtime": "0 ms",
+          "runtimeBeats": 100.0,
+          "runtimeSubmission": "2115526457",
+          "memory": "13.1 MB",
+          "memoryBeats": 18.4,
+          "memorySubmission": "2115526457"
+        }
+      }
     },
     {
       "id": "add-two-numbers",
@@ -44,13 +66,25 @@
       "beats": null,
       "solvedAt": "2026-08-22",
       "url": "https://leetcode.com/problems/add-two-numbers/",
-      "languages": [],
+      "languages": [
+        "python"
+      ],
       "hasNotes": false,
       "notesUpdatedAt": null,
       "syncedFromLeetCode": true,
       "solvedLanguages": [
         "python"
-      ]
+      ],
+      "stats": {
+        "python": {
+          "runtime": "9 ms",
+          "runtimeBeats": 62.4,
+          "runtimeSubmission": "2116351144",
+          "memory": "12.6 MB",
+          "memoryBeats": 5.6,
+          "memorySubmission": "2116351144"
+        }
+      }
     },
     {
       "id": "longest-substring-without-repeating-characters",
@@ -70,13 +104,35 @@
       "beats": null,
       "solvedAt": "2026-11-07",
       "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
-      "languages": [],
+      "languages": [
+        "c",
+        "python"
+      ],
       "hasNotes": false,
       "notesUpdatedAt": null,
       "syncedFromLeetCode": true,
       "solvedLanguages": [
-        "python"
-      ]
+        "python",
+        "c"
+      ],
+      "stats": {
+        "python": {
+          "runtime": "2298 ms",
+          "runtimeBeats": 5.8,
+          "runtimeSubmission": "2191621788",
+          "memory": "19.7 MB",
+          "memoryBeats": 95.2,
+          "memorySubmission": "2191621788"
+        },
+        "c": {
+          "runtime": "8 ms",
+          "runtimeBeats": 54.2,
+          "runtimeSubmission": "2190954675",
+          "memory": "11.2 MB",
+          "memoryBeats": 98.4,
+          "memorySubmission": "2190954675"
+        }
+      }
     },
     {
       "id": "palindrome-number",
@@ -94,13 +150,25 @@
       "beats": null,
       "solvedAt": "2026-09-15",
       "url": "https://leetcode.com/problems/palindrome-number/",
-      "languages": [],
+      "languages": [
+        "c"
+      ],
       "hasNotes": false,
       "notesUpdatedAt": null,
       "syncedFromLeetCode": true,
       "solvedLanguages": [
         "c"
-      ]
+      ],
+      "stats": {
+        "c": {
+          "runtime": "2 ms",
+          "runtimeBeats": 98.8,
+          "runtimeSubmission": "2143059903",
+          "memory": "8.7 MB",
+          "memoryBeats": 29.2,
+          "memorySubmission": "2143059903"
+        }
+      }
     },
     {
       "id": "roman-to-integer",
@@ -120,13 +188,25 @@
       "beats": null,
       "solvedAt": "2026-09-18",
       "url": "https://leetcode.com/problems/roman-to-integer/",
-      "languages": [],
+      "languages": [
+        "c"
+      ],
       "hasNotes": false,
       "notesUpdatedAt": null,
       "syncedFromLeetCode": true,
       "solvedLanguages": [
         "c"
-      ]
+      ],
+      "stats": {
+        "c": {
+          "runtime": "0 ms",
+          "runtimeBeats": 100.0,
+          "runtimeSubmission": "2145885941",
+          "memory": "12.1 MB",
+          "memoryBeats": 6.2,
+          "memorySubmission": "2145885941"
+        }
+      }
     },
     {
       "id": "remove-element",
@@ -150,11 +230,30 @@
         "python"
       ],
       "languages": [
+        "c",
         "python"
       ],
       "hasNotes": false,
       "notesUpdatedAt": null,
-      "syncedFromLeetCode": true
+      "syncedFromLeetCode": true,
+      "stats": {
+        "python": {
+          "runtime": "0 ms",
+          "runtimeBeats": 100.0,
+          "runtimeSubmission": "2216450385",
+          "memory": "19 MB",
+          "memoryBeats": 81.9,
+          "memorySubmission": "2216450385"
+        },
+        "c": {
+          "runtime": "1 ms",
+          "runtimeBeats": 4.5,
+          "runtimeSubmission": "2216439932",
+          "memory": "10.4 MB",
+          "memoryBeats": 16.3,
+          "memorySubmission": "2216439932"
+        }
+      }
     },
     {
       "id": "word-frequency",
@@ -172,13 +271,25 @@
       "beats": null,
       "solvedAt": "2026-09-14",
       "url": "https://leetcode.com/problems/word-frequency/",
-      "languages": [],
+      "languages": [
+        "bash"
+      ],
       "hasNotes": false,
       "notesUpdatedAt": null,
       "syncedFromLeetCode": true,
       "solvedLanguages": [
         "bash"
-      ]
+      ],
+      "stats": {
+        "bash": {
+          "runtime": "73 ms",
+          "runtimeBeats": 5.7,
+          "runtimeSubmission": "2142079009",
+          "memory": "3.8 MB",
+          "memoryBeats": 18.4,
+          "memorySubmission": "2142079009"
+        }
+      }
     },
     {
       "id": "valid-phone-numbers",
@@ -196,13 +307,25 @@
       "beats": null,
       "solvedAt": "2026-09-02",
       "url": "https://leetcode.com/problems/valid-phone-numbers/",
-      "languages": [],
+      "languages": [
+        "bash"
+      ],
       "hasNotes": false,
       "notesUpdatedAt": null,
       "syncedFromLeetCode": true,
       "solvedLanguages": [
         "bash"
-      ]
+      ],
+      "stats": {
+        "bash": {
+          "runtime": "66 ms",
+          "runtimeBeats": 5.4,
+          "runtimeSubmission": "2128815154",
+          "memory": "3.4 MB",
+          "memoryBeats": 6.9,
+          "memorySubmission": "2142081993"
+        }
+      }
     },
     {
       "id": "transpose-file",
@@ -220,13 +343,25 @@
       "beats": null,
       "solvedAt": "2026-09-14",
       "url": "https://leetcode.com/problems/transpose-file/",
-      "languages": [],
+      "languages": [
+        "bash"
+      ],
       "hasNotes": false,
       "notesUpdatedAt": null,
       "syncedFromLeetCode": true,
       "solvedLanguages": [
         "bash"
-      ]
+      ],
+      "stats": {
+        "bash": {
+          "runtime": "60 ms",
+          "runtimeBeats": 10.3,
+          "runtimeSubmission": "2142090149",
+          "memory": "3.9 MB",
+          "memoryBeats": 33.4,
+          "memorySubmission": "2142090008"
+        }
+      }
     },
     {
       "id": "tenth-line",
@@ -244,13 +379,25 @@
       "beats": null,
       "solvedAt": "2026-09-14",
       "url": "https://leetcode.com/problems/tenth-line/",
-      "languages": [],
+      "languages": [
+        "bash"
+      ],
       "hasNotes": false,
       "notesUpdatedAt": null,
       "syncedFromLeetCode": true,
       "solvedLanguages": [
         "bash"
-      ]
+      ],
+      "stats": {
+        "bash": {
+          "runtime": "24 ms",
+          "runtimeBeats": 5.8,
+          "runtimeSubmission": "2142075548",
+          "memory": "3.9 MB",
+          "memoryBeats": 6.0,
+          "memorySubmission": "2142075378"
+        }
+      }
     },
     {
       "id": "circle-and-rectangle-overlapping",
@@ -269,13 +416,25 @@
       "beats": null,
       "solvedAt": "2026-09-19",
       "url": "https://leetcode.com/problems/circle-and-rectangle-overlapping/",
-      "languages": [],
+      "languages": [
+        "c"
+      ],
       "hasNotes": false,
       "notesUpdatedAt": null,
       "syncedFromLeetCode": true,
       "solvedLanguages": [
         "c"
-      ]
+      ],
+      "stats": {
+        "c": {
+          "runtime": "210 ms",
+          "runtimeBeats": 0.0,
+          "runtimeSubmission": "2146840687",
+          "memory": "8.5 MB",
+          "memoryBeats": 13.2,
+          "memorySubmission": "2146840687"
+        }
+      }
     },
     {
       "id": "running-sum-of-1d-array",
@@ -294,13 +453,35 @@
       "beats": null,
       "solvedAt": "2026-11-01",
       "url": "https://leetcode.com/problems/running-sum-of-1d-array/",
-      "languages": [],
+      "languages": [
+        "c",
+        "python"
+      ],
       "hasNotes": false,
       "notesUpdatedAt": null,
       "syncedFromLeetCode": true,
       "solvedLanguages": [
-        "python"
-      ]
+        "python",
+        "c"
+      ],
+      "stats": {
+        "python": {
+          "runtime": "0 ms",
+          "runtimeBeats": 100.0,
+          "runtimeSubmission": "2187333166",
+          "memory": "19.2 MB",
+          "memoryBeats": 68.4,
+          "memorySubmission": "2187333166"
+        },
+        "c": {
+          "runtime": "0 ms",
+          "runtimeBeats": 100.0,
+          "runtimeSubmission": "2187028971",
+          "memory": "11.9 MB",
+          "memoryBeats": 5.4,
+          "memorySubmission": "2187028971"
+        }
+      }
     },
     {
       "id": "construct-uniform-parity-array-i",
@@ -319,13 +500,25 @@
       "beats": null,
       "solvedAt": "2026-09-02",
       "url": "https://leetcode.com/problems/construct-uniform-parity-array-i/",
-      "languages": [],
+      "languages": [
+        "c"
+      ],
       "hasNotes": false,
       "notesUpdatedAt": null,
       "syncedFromLeetCode": true,
       "solvedLanguages": [
         "c"
-      ]
+      ],
+      "stats": {
+        "c": {
+          "runtime": "0 ms",
+          "runtimeBeats": 100.0,
+          "runtimeSubmission": "2128671797",
+          "memory": "9.5 MB",
+          "memoryBeats": 3.9,
+          "memorySubmission": "2128671797"
+        }
+      }
     }
   ]
 }
