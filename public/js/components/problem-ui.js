@@ -3,6 +3,7 @@
  * Used by the Problems table, the detail pages, the notes list and Home.
  * Each function returns a DOM element; the caller decides where to put it.
  */
+import { languageLabel, problemLanguages } from "../core/languages.js";
 import { el, icon } from "../core/dom.js";
 import { levelClass } from "../core/format.js";
 
@@ -60,4 +61,28 @@ export function tagList(tags) {
 /** URL of a detail page: detailUrl("two-sum", "notes") -> "problems-detail-notes.html?id=two-sum" */
 export function detailUrl(id, tab = "description") {
   return `problems-detail-${tab}.html?id=${encodeURIComponent(id)}`;
+}
+
+/**
+ * One small label per language a problem was solved in.
+ * Solid = code saved here. Dashed = solved on LeetCode, no code saved yet.
+ */
+export function languageChips(problem, written = problem.languages ?? []) {
+  const languages = problemLanguages(problem, written);
+  if (!languages.length) return el("span", { class: "muted" }, "—");
+  return el(
+    "span",
+    { class: "lang-chips" },
+    languages.map((lang) => {
+      const hasCode = written.includes(lang);
+      return el(
+        "span",
+        {
+          class: `lang-chip${hasCode ? "" : " is-missing"}`,
+          title: hasCode ? `${languageLabel(lang)}: code saved` : `${languageLabel(lang)}: solved, no code saved yet`,
+        },
+        languageLabel(lang),
+      );
+    }),
+  );
 }

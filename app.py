@@ -262,6 +262,7 @@ def clean_problem(payload: dict) -> dict:
         "status": status,
         "myRating": rating,
         "language": language,
+        "solvedLanguages": [language] if status == "solved" else [],
         "runtime": str(payload.get("runtime", "")).strip()[:20],
         "memory": str(payload.get("memory", "")).strip()[:20],
         "beats": beats,
@@ -374,6 +375,10 @@ def update_solution(problem_id: str, language: str):
         if language == problem.get("language") and legacy.exists():
             legacy.unlink()
         index = read_index()
+        if markdown.strip():  # writing code in a language = you solved it in that language
+            saved = find_problem(index, problem_id)
+            if language not in saved.setdefault("solvedLanguages", []):
+                saved["solvedLanguages"].append(language)
         store_file_info(index)
         write_index(index)
 

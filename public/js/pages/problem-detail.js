@@ -15,7 +15,8 @@ import { initApp } from "../core/app.js";
 import { getProblem, updateSection, updateSolution } from "../core/api.js";
 import { $, $$, el } from "../core/dom.js";
 import { formatDate } from "../core/format.js";
-import { DEFAULT_LANGUAGE, LANGUAGES, languageLabel } from "../core/languages.js";
+import { DEFAULT_LANGUAGE, LANGUAGES, languageLabel, problemLanguages } from "../core/languages.js";
+import { languageChips } from "../components/problem-ui.js";
 import { renderMarkdown } from "../core/markdown.js";
 import { showToast } from "../core/toast.js";
 import { difficultyBadge, ratingBars, statusLabel, tagList } from "../components/problem-ui.js";
@@ -88,12 +89,11 @@ function renderAside() {
   );
 
   const written = Object.keys(content.solutions ?? {});
-  const languages = Object.keys(LANGUAGES).filter((key) => written.includes(key)); // tab order
   const detail = (label, value) => el("div", { class: "detail-row" }, el("dt", {}, label), el("dd", {}, value));
   $("[data-details]").replaceChildren(
     detail("Status", statusLabel(problem.status)),
     detail("Date", formatDate(problem.solvedAt)),
-    detail("Languages", languages.length ? languages.map(languageLabel).join(", ") : "—"),
+    detail("Languages", languageChips(problem, written)),
     detail("My rating", el("span", { class: "detail-rating" }, ratingBars(problem.myRating), problem.myRating ? `${problem.myRating}/5` : "Not rated")),
   );
 
@@ -105,18 +105,22 @@ function renderAside() {
 // Solution tab: language tabs
 // ---------------------------------------------------------------------------
 
-/** Which language to open: the one in the URL, else C, else the first written. */
+/** Which language to open: the one in the URL, else C, else one with code, else one you solved. */
 function pickLanguage(wanted) {
   const written = Object.keys(content.solutions);
-  if (wanted && wanted in LANGUAGES) return wanted;
-  if (written.includes(DEFAULT_LANGUAGE)) return DEFAULT_LANGUAGE;
-  return written[0] ?? DEFAULT_LANGUAGE;
+  const solved = problemLanguages(problem, written);
+  if (wanted && (wanted in LANGUAGES || solved.includes(wanted))) return wanted;
+  if (solved.includes(DEFAULT_LANGUAGE)) return DEFAULT_LANGUAGE;
+  return written[0] ?? solved[0] ?? DEFAULT_LANGUAGE;
 }
 
 function renderSolution() {
   renderLanguageBar();
+  const solvedHere = (problem.solvedLanguages ?? []).includes(language);
   renderMarkdown(contentBox, content.solutions[language], {
-    emptyText: `No ${languageLabel(language)} solution yet. Press Edit to write one.`,
+    emptyText: solvedHere
+      ? `Solved in ${languageLabel(language)} on LeetCode, but no code is saved here yet.`
+      : `No ${languageLabel(language)} solution yet.`,
   });
 
   // Keep ?lang= in the URL so a reload (or a bookmark) opens the same language
@@ -127,8 +131,9 @@ function renderSolution() {
 
 function renderLanguageBar() {
   const written = Object.keys(content.solutions);
-  // A language you just picked from "+ Add" gets a tab before it's saved
-  const tabs = Object.keys(LANGUAGES).filter((key) => written.includes(key) || key === language);
+  // One tab per language you solved in (on LeetCode or with code here).
+  // A language you just picked from "+ Add" also gets a tab before it's saved.
+  const tabs = problemLanguages(problem, [...written, language]);
 
   $("[data-lang-tabs]").replaceChildren(
     ...tabs.map((key) =>
@@ -139,7 +144,8 @@ function renderLanguageBar() {
           type: "button",
           role: "tab",
           "aria-selected": String(key === language),
-          "data-draft": !written.includes(key),
+          "data-draft": !written.includes(key), // dashed = no code saved yet
+          title: written.includes(key) ? null : "No code saved yet",
           onclick: () => {
             if (key === language || !editor.hidden) return;
             language = key;
@@ -182,7 +188,11 @@ function initEditor() {
       return;
     }
     await updateSolution(problem.id, language, markdown);
-    if (markdown.trim()) content.solutions[language] = markdown;
+    if (markdown.trim()) {
+      content.solutions[language] = markdown;
+      problem.solvedLanguages ??= [];
+      if (!problem.solvedLanguages.includes(language)) problem.solvedLanguages.push(language);
+    }
     else delete content.solutions[language]; // saved empty = language removed
     renderAside();
     renderSolution();

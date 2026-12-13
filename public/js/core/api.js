@@ -206,6 +206,9 @@ const gh = {
       if (markdown.trim()) {
         files[path] = markdown;
         had.add(language);
+        // Writing code in a language = you solved it in that language
+        problem.solvedLanguages ??= [];
+        if (!problem.solvedLanguages.includes(language)) problem.solvedLanguages.push(language);
       } else if (had.has(language)) {
         files[path] = null; // saved empty = remove this language
         had.delete(language);
@@ -300,6 +303,7 @@ function cleanProblem(data) {
     status,
     myRating: rating,
     language,
+    solvedLanguages: status === "solved" ? [language] : [],
     runtime: String(data.runtime ?? "").trim().slice(0, 20),
     memory: String(data.memory ?? "").trim().slice(0, 20),
     beats,
@@ -325,5 +329,6 @@ function cleanProblem(data) {
  * @property {string}  url         link to the problem on leetcode.com
  * @property {boolean} hasNotes
  * @property {?string} notesUpdatedAt
- * @property {string[]} languages  languages that have a solution, e.g. ["c", "python"]
+ * @property {string[]} languages        languages that have CODE saved here, e.g. ["c"]
+ * @property {string[]} solvedLanguages  languages accepted on LeetCode, e.g. ["c", "python"]
  */

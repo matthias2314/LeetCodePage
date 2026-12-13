@@ -175,9 +175,16 @@
   color: var(--color-text);
 }
 
-/* A language picked from "+ Add" but not saved yet: dashed outline */
+/* No code saved in this language yet (solved on LeetCode, or just picked
+   from "+ Add"): dashed outline, quieter text */
 .lang-tab[data-draft] {
   border-style: dashed;
+  border-color: var(--color-border-strong);
+  color: var(--color-text-subtle);
+}
+
+.lang-tab[data-draft][aria-selected="true"] {
+  color: var(--color-text);
 }
 
 /* While editing you can't switch language (you'd lose the text) */

@@ -360,6 +360,12 @@
   margin-left: var(--space-1);
 }
 
+/* Solved on LeetCode in this language, but no code saved here yet */
+.lang-chip.is-missing {
+  border-style: dashed;
+  color: var(--color-text-subtle);
+}
+
 .status {
   display: inline-flex;
   align-items: center;

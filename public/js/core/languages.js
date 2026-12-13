@@ -36,6 +36,17 @@ export const LANGUAGES = {
 /** The language a solution opens in when none is chosen. */
 export const DEFAULT_LANGUAGE = "c";
 
+/**
+ * Every language a problem was solved in: accepted on LeetCode (solvedLanguages)
+ * OR with code saved here (languages). Tab order: the order of LANGUAGES.
+ */
+export function problemLanguages(problem, written = problem.languages ?? []) {
+  const all = new Set([...(problem.solvedLanguages ?? []), ...written]);
+  const known = Object.keys(LANGUAGES).filter((key) => all.has(key));
+  const unknown = [...all].filter((key) => !(key in LANGUAGES)); // e.g. a new LeetCode language
+  return [...known, ...unknown];
+}
+
 export function languageLabel(key) {
   return LANGUAGES[key] ?? key;
 }

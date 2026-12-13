@@ -17,7 +17,7 @@ import { createProblem, getProblems } from "../core/api.js";
 import { $, $$, debounce, el, icon } from "../core/dom.js";
 import { DIFFICULTIES, countBy, formatDate } from "../core/format.js";
 import { showToast } from "../core/toast.js";
-import { detailUrl, difficultyLabel, ratingBars, statusIcon } from "../components/problem-ui.js";
+import { detailUrl, difficultyLabel, languageChips, ratingBars, statusIcon } from "../components/problem-ui.js";
 import { languageLabel } from "../core/languages.js";
 
 initApp();
@@ -125,9 +125,7 @@ function renderRow(problem) {
   field("tags").textContent = problem.tags.slice(0, 3).join(" · ");
   field("difficulty").replaceWith(difficultyLabel(problem.difficulty));
   field("rating").replaceWith(ratingBars(problem.myRating));
-  field("languages").replaceChildren(
-    ...(problem.languages ?? []).map((lang) => el("span", { class: "lang-chip" }, languageLabel(lang))),
-  );
+  field("languages").replaceChildren(languageChips(problem));
   field("date").textContent = formatDate(problem.solvedAt);
 
   if (problem.hasNotes) {

@@ -13,6 +13,9 @@ it tells anyone the LAST 20 problems a public profile got "Accepted" on. Run
 daily, that catches everything (nobody solves 20+ problems in a day).
 For each NEW problem we ask for its number, difficulty and tags, then add it.
 
+It also records every LANGUAGE you got accepted in ("solvedLanguages"), so
+solving a problem again in Python adds Python to it.
+
 What it can't see without your login: your code, runtime and memory. Those
 stay for you to fill in on the site. (No password or cookie is used here.)
 
@@ -105,6 +108,13 @@ def main() -> int:
     print(f"{len(recent)} recent accepted submissions for {username}")
 
     added, updated = [], []
+
+    # Problems from before this feature: their main language counts as solved
+    for problem in problems:
+        if "solvedLanguages" not in problem and problem.get("status") == "solved":
+            problem["solvedLanguages"] = [problem["language"]] if problem.get("language") else []
+            updated.append(f"{problem['id']}: languages recorded")
+
     # Oldest first, so if you solved a problem twice we keep the FIRST date
     for submission in sorted(recent, key=lambda s: int(s["timestamp"])):
         slug = submission["titleSlug"]
@@ -117,7 +127,11 @@ def main() -> int:
             if existing.get("status") != "solved":      # you'd marked it "attempted"
                 existing["status"] = "solved"
                 existing["solvedAt"] = solved_on
-                updated.append(slug)
+                updated.append(f"{slug} is now solved")
+            languages = existing.setdefault("solvedLanguages", [])
+            if language not in languages:               # solved again in a NEW language
+                languages.append(language)
+                updated.append(f"{slug}: + {language}")
             continue
 
         question = graphql(QUESTION_QUERY, {"titleSlug": slug})["question"]
@@ -140,7 +154,8 @@ def main() -> int:
             "beats": None,
             "solvedAt": solved_on,
             "url": f"https://leetcode.com/problems/{slug}/",
-            "languages": [],           # no code yet: add it on the Solution tab
+            "solvedLanguages": [language],  # languages accepted on LeetCode
+            "languages": [],           # languages that have CODE here (none yet)
             "hasNotes": False,
             "notesUpdatedAt": None,
             "syncedFromLeetCode": True,
@@ -165,8 +180,8 @@ def main() -> int:
     INDEX_FILE.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for line in added:
         print(f"  + {line}")
-    for slug in updated:
-        print(f"  ✓ {slug} is now solved")
+    for line in updated:
+        print(f"  ✓ {line}")
     return 0
 
 
