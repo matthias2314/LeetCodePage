@@ -149,7 +149,9 @@
         "c",
         "python"
       ],
-      "languages": [],
+      "languages": [
+        "python"
+      ],
       "hasNotes": false,
       "notesUpdatedAt": null,
       "syncedFromLeetCode": true
