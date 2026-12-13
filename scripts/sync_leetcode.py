@@ -342,11 +342,12 @@ def sync_stats(problem: dict, cookie: dict, details_cache: dict, log: list) -> N
     problem["languages"] = files_with_code(problem["id"])
 
 
-def sync_logged_in(username: str, problems: list, log: list) -> None:
+def sync_logged_in(username: str, problems: list, log: list) -> str:
+    """Returns how the cookie did: "ok", "expired", "blocked", "unreachable" or "none"."""
     session = os.environ.get("LEETCODE_SESSION", "").strip()
     if not session:
         print("No LEETCODE_SESSION secret: skipping runtime, memory and code.")
-        return
+        return "none"
     # Any matching csrftoken cookie + header pair works for reading.
     csrf = os.environ.get("LEETCODE_CSRFTOKEN", "").strip() or "".join(
         secrets.choice(string.ascii_letters + string.digits) for _ in range(32)
@@ -356,7 +357,9 @@ def sync_logged_in(username: str, problems: list, log: list) -> None:
     try:
         status = graphql(STATUS_QUERY, {}, cookie)["userStatus"]
         if not status or not status.get("isSignedIn"):
-            raise AuthProblem("the cookie is not logged in (expired, or you logged out)")
+            warn("Runtime/memory/code skipped: the cookie is not logged in (expired, or you "
+                 "logged out). Paste a fresh LEETCODE_SESSION into the repo's secrets.")
+            return "expired"
         if username and status.get("username", "").lower() != username.lower():
             warn(f"The cookie belongs to '{status.get('username')}', not '{username}'.")
         print(f"Logged in as {status.get('username')}: reading runtimes, memory and code")
@@ -365,11 +368,22 @@ def sync_logged_in(username: str, problems: list, log: list) -> None:
         for problem in problems:
             if problem.get("status") == "solved":
                 sync_stats(problem, cookie, details_cache, log)
+        return "ok"
     except AuthProblem as error:
         warn(f"Runtime/memory/code skipped: {error}. "
              "If this keeps happening, paste a fresh LEETCODE_SESSION into the repo's secrets.")
+        return "blocked"
     except (urllib.error.URLError, TimeoutError) as error:
         warn(f"Runtime/memory/code skipped: couldn't reach LeetCode ({error}). Will retry next run.")
+        return "unreachable"
+
+
+def report_cookie(state: str) -> None:
+    """Tell the workflow how the cookie did (it opens/closes the alert issue)."""
+    output = os.environ.get("GITHUB_OUTPUT")
+    if output:
+        with open(output, "a", encoding="utf-8") as file:
+            file.write(f"cookie={state}\n")
 
 
 def main() -> int:
@@ -385,7 +399,7 @@ def main() -> int:
 
     if not sync_public(username, problems, log):
         return 1
-    sync_logged_in(username, problems, log)
+    report_cookie(sync_logged_in(username, problems, log))
 
     if json.dumps(index, sort_keys=True) == before:
         print("Nothing new.")

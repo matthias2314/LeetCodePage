@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: write # lets this workflow commit to the repo
+  issues: write   # opens/closes the "cookie needs updating" alert
+  actions: write  # keeps this daily schedule switched on (see the last step)
 
 concurrency:
   group: sync-leetcode
@@ -18,13 +20,14 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
       - name: Fetch from LeetCode
+        id: fetch
         env:
           LEETCODE_USERNAME: ${{ vars.LEETCODE_USERNAME }}
           # Optional: lets the sync read your runtimes, memory and code (Settings → Secrets → Actions)
@@ -42,3 +45,35 @@ jobs:
           git add data
           git commit -m "Sync LeetCode: $(date -u +%Y-%m-%d)"
           git push
+
+      # The cookie expires every few weeks. When it stops working, open an issue
+      # (GitHub emails you about it); when it works again, close it.
+      - name: Cookie alert
+        if: always() && steps.fetch.outputs.cookie != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COOKIE: ${{ steps.fetch.outputs.cookie }}
+        run: |
+          TITLE="LeetCode cookie needs updating"
+          OPEN=$(gh issue list --state open --json number,title \
+            --jq ".[] | select(.title == \"$TITLE\") | .number" | head -n 1)
+          if [ "$COOKIE" = "ok" ] && [ -n "$OPEN" ]; then
+            gh issue close "$OPEN" --comment "The cookie works again, closing this automatically."
+          elif { [ "$COOKIE" = "expired" ] || [ "$COOKIE" = "blocked" ]; } && [ -z "$OPEN" ]; then
+            gh issue create --title "$TITLE" --body "@${{ github.repository_owner }} the daily sync couldn't log in to LeetCode ($COOKIE), so runtimes, memory and code aren't updating. Problems and languages still sync.
+
+          To fix it:
+          1. On leetcode.com (logged in), copy the value of the LEETCODE_SESSION cookie.
+          2. Repo → Settings → Secrets and variables → Actions → LEETCODE_SESSION → Update.
+          3. Actions → Sync LeetCode → Run workflow.
+
+          This issue closes itself on the next run that works."
+          fi
+
+      # GitHub switches scheduled workflows off after 60 days without activity in
+      # the repo. Re-enabling it on every run resets that timer, without commits.
+      - name: Keep the daily schedule on
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable sync-leetcode.yml --repo "${{ github.repository }}"
