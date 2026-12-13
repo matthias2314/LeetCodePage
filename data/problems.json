@@ -129,6 +129,31 @@
       ]
     },
     {
+      "id": "remove-element",
+      "number": 27,
+      "title": "Remove Element",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Two Pointers"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "c",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-12-13",
+      "url": "https://leetcode.com/problems/remove-element/",
+      "solvedLanguages": [
+        "c"
+      ],
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
+    },
+    {
       "id": "word-frequency",
       "number": 192,
       "title": "Word Frequency",
