@@ -63,7 +63,7 @@
           <a class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer" data-leetcode-link>
             LeetCode<svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons/sprite.svg#external"></use></svg>
           </a>
-          <button class="btn btn-primary btn-sm" type="button" data-edit-button>
+          <button class="btn btn-primary btn-sm" type="button" data-edit-button data-owner-only>
             <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons/sprite.svg#edit"></use></svg>Edit
           </button>
         </div>
@@ -81,7 +81,7 @@
           <!-- Language tabs: one per written solution, plus "+ Add language" -->
           <div class="lang-bar">
             <div class="lang-tabs" role="tablist" aria-label="Solution language" data-lang-tabs></div>
-            <label class="lang-add">
+            <label class="lang-add" data-owner-only>
               <span class="visually-hidden">Add a solution in another language</span>
               <select class="lang-add-select" data-lang-add>
                 <option value="">+ Add language</option>

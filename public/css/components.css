@@ -754,6 +754,12 @@ th[aria-sort="ascending"] .sort-button .icon {
 /* 11. Dialog (modal) ====================================================== */
 /* Native <dialog>: showModal() gives focus trapping, Esc-to-close and the
    ::backdrop layer for free. */
+/* Owner-only controls (Edit, Add problem…) are hidden unless editing is on.
+   app.js adds .can-edit to <html> locally, or online when you're signed in. */
+html:not(.can-edit) [data-owner-only] {
+  display: none !important;
+}
+
 .dialog {
   width: min(760px, calc(100vw - 2rem));
   max-height: calc(100vh - 3rem);
@@ -761,7 +767,7 @@ th[aria-sort="ascending"] .sort-button .icon {
   padding: 0;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
+  background-color: var(--color-surface-raised);
   color: var(--color-text);
   box-shadow: var(--shadow-lg);
 }
@@ -820,6 +826,24 @@ th[aria-sort="ascending"] .sort-button .icon {
   color: var(--color-text-subtle);
 }
 
+
+.dialog-sm {
+  width: min(480px, calc(100vw - 2rem));
+}
+
+.signin-steps {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: 1.25rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.signin-steps a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 
 /* 12. Toast, empty state, skeleton ======================================= */
 .toast-region {

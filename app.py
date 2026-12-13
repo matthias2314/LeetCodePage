@@ -169,6 +169,23 @@ def with_file_info(problem: dict) -> dict:
     }
 
 
+def store_file_info(index: dict) -> None:
+    """Save languages / hasNotes / notesUpdatedAt INTO problems.json.
+
+    The online version (GitHub Pages) has no server to look at the folders,
+    so problems.json itself has to say which solution files exist.
+    Call before write_index() whenever a file changes.
+    """
+    for i, problem in enumerate(index["problems"]):
+        info = with_file_info(problem)
+        index["problems"][i] = {
+            **problem,
+            "languages": info["languages"],
+            "hasNotes": info["hasNotes"],
+            "notesUpdatedAt": info["notesUpdatedAt"],
+        }
+
+
 def slugify(text: str) -> str:
     text = re.sub(r"[^a-z0-9]+", "-", text.lower())
     return text.strip("-")
@@ -312,6 +329,7 @@ def create_problem():
 
         index["problems"].append(problem)
         index["problems"].sort(key=lambda p: p["number"])
+        store_file_info(index)
         write_index(index)
 
     return jsonify(problem=with_file_info(problem)), 201
@@ -327,6 +345,9 @@ def update_content(problem_id: str, section: str):
     with write_lock:
         find_problem(read_index(), problem_id)          # 404 if it doesn't exist
         write_atomic(problem_dir(problem_id) / f"{section}.md", markdown)
+        index = read_index()
+        store_file_info(index)
+        write_index(index)
 
     return jsonify(ok=True, section=section, updatedAt=datetime.now(timezone.utc).isoformat())
 
@@ -349,6 +370,9 @@ def update_solution(problem_id: str, language: str):
         legacy = problem_dir(problem_id) / "solution.md"
         if language == problem.get("language") and legacy.exists():
             legacy.unlink()
+        index = read_index()
+        store_file_info(index)
+        write_index(index)
 
     return jsonify(ok=True, language=language, languages=list(read_solutions(problem)))
 

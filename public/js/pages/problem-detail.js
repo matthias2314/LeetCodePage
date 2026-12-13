@@ -94,7 +94,7 @@ function renderAside() {
     detail("Status", statusLabel(problem.status)),
     detail("Date", formatDate(problem.solvedAt)),
     detail("Languages", languages.length ? languages.map(languageLabel).join(", ") : "—"),
-    detail("My rating", el("span", { class: "detail-rating" }, ratingBars(problem.myRating), `${problem.myRating}/5`)),
+    detail("My rating", el("span", { class: "detail-rating" }, ratingBars(problem.myRating), problem.myRating ? `${problem.myRating}/5` : "Not rated")),
   );
 
   const asideSolution = document.querySelector("[data-aside-solution]");

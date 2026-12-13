@@ -23,14 +23,12 @@ export function difficultyLabel(difficulty) {
 
 /** Five little bars, the first `rating` filled. */
 export function ratingBars(rating, max = 5) {
+  // Problems added by the LeetCode sync have no rating yet (null)
+  const label = rating ? `My rating: ${rating} of ${max}` : "Not rated yet";
   const bars = Array.from({ length: max }, (_, i) =>
-    el("span", { class: `rating-bar${i < rating ? " is-filled" : ""}` }),
+    el("span", { class: `rating-bar${i < (rating ?? 0) ? " is-filled" : ""}` }),
   );
-  return el(
-    "span",
-    { class: "rating", role: "img", "aria-label": `My rating: ${rating} of ${max}`, title: `${rating}/${max}` },
-    bars,
-  );
+  return el("span", { class: "rating", role: "img", "aria-label": label, title: rating ? `${rating}/${max}` : label }, bars);
 }
 
 /** Solved ✓ / Attempted ◔ */

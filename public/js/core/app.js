@@ -3,9 +3,14 @@
  * Each page script starts with:  import { initApp } from "../core/app.js"; initApp();
  */
 import { initTheme } from "./theme.js";
+import { canEdit } from "./api.js";
+import { initSignIn } from "../components/signin.js";
 
 export function initApp() {
+  // .can-edit on <html> shows the edit buttons (CSS hides [data-owner-only] otherwise)
+  document.documentElement.classList.toggle("can-edit", canEdit());
   initTheme();
+  initSignIn();
   initMobileNav();
 }
 

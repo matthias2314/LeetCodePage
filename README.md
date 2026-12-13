@@ -190,3 +190,46 @@ Each problem can have one solution per language. They live in
 
 The language list is in two places that must match: `LANGUAGES` in `app.py`
 and `public/js/core/languages.js`.
+
+## Online version (GitHub Pages) — only you can edit
+
+The site also runs online, with no computer of yours switched on:
+
+- **Everyone** can read it at `https://matthias2314.github.io/LeetCodePage/`.
+- **Only you** can edit. Click 🔒 in the left bar and paste a GitHub token.
+  Each save becomes a commit in this repo (`public/js/core/github.js`).
+  Without the token the edit buttons are hidden, and GitHub itself refuses writes.
+- **Every day** a GitHub Action adds the problems you solved on LeetCode
+  (`scripts/sync_leetcode.py`).
+
+On your Mac, `python app.py` still works exactly as before (no sign-in needed).
+After editing locally, `git push` and the online site updates.
+
+### One-time setup
+
+1. **Make the repo public:** Settings → General → Danger Zone → Change visibility.
+2. **Turn on Pages:** Settings → Pages → Source: **GitHub Actions**.
+3. **Tell the sync who you are:** Settings → Secrets and variables → Actions →
+   **Variables** tab → New variable: `LEETCODE_USERNAME` = your LeetCode username.
+   Your LeetCode profile must be public.
+4. **Run it once:** Actions → *Sync LeetCode* → Run workflow. When it finishes,
+   *Deploy site* runs and the site is online.
+5. **Create your token** (to edit online):
+   github.com/settings/personal-access-tokens/new →
+   Repository access: *Only select repositories* → `LeetCodePage` →
+   Permissions: *Contents: Read and write* → Generate.
+   Open the site, click 🔒, paste it. Do this once per device/browser.
+
+### About the token
+
+- It's stored only in that browser (localStorage). "Sign out on this device" deletes it.
+- It can only touch this one repo. Give it an expiration date and make a new one when it expires.
+- Treat it like a password. If you think it leaked, delete it on GitHub
+  (Settings → Developer settings → Personal access tokens) and make a new one.
+
+### What the sync can and can't do
+
+It uses LeetCode's public data (no password or cookie): the last 20 accepted
+submissions. For each new problem it saves the number, title, difficulty, tags,
+date and language. It can't see your code, runtime or memory; add those on the
+site. Problems it adds have no rating yet: rate them when you review them.

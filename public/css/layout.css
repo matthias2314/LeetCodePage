@@ -84,7 +84,8 @@
   box-shadow: inset 0 0 0 1px var(--color-border);
 }
 
-.rail-link[aria-current="page"] .icon {
+.rail-link[aria-current="page"] .icon,
+.rail-signin[data-signed-in="true"] .icon {
   color: var(--color-accent);
 }
 

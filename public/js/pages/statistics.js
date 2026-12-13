@@ -30,8 +30,9 @@ try {
 }
 
 function renderKpis(problems, solved) {
-  const average = problems.length
-    ? (problems.reduce((sum, p) => sum + p.myRating, 0) / problems.length).toFixed(1)
+  const rated = problems.filter((p) => p.myRating); // synced problems may not be rated yet
+  const average = rated.length
+    ? (rated.reduce((sum, p) => sum + p.myRating, 0) / rated.length).toFixed(1)
     : "–";
   const thisMonth = new Date().toLocaleDateString("en-CA").slice(0, 7); // "2026-12"
   const solvedThisMonth = solved.filter((p) => p.solvedAt.startsWith(thisMonth)).length;

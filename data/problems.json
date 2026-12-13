@@ -17,7 +17,12 @@
       "memory": "17.4 MB",
       "beats": 80.7,
       "solvedAt": "2026-07-03",
-      "url": "https://leetcode.com/problems/two-sum/"
+      "url": "https://leetcode.com/problems/two-sum/",
+      "languages": [
+        "python"
+      ],
+      "hasNotes": true,
+      "notesUpdatedAt": "2026-12-12T16:22:32.075055+00:00"
     },
     {
       "id": "add-two-numbers",
@@ -35,7 +40,12 @@
       "memory": "17.6 MB",
       "beats": 71.2,
       "solvedAt": "2026-07-09",
-      "url": "https://leetcode.com/problems/add-two-numbers/"
+      "url": "https://leetcode.com/problems/add-two-numbers/",
+      "languages": [
+        "python"
+      ],
+      "hasNotes": true,
+      "notesUpdatedAt": "2026-12-12T16:22:32.074658+00:00"
     },
     {
       "id": "longest-substring-without-repeating-characters",
@@ -54,7 +64,12 @@
       "memory": "17.0 MB",
       "beats": 88.4,
       "solvedAt": "2026-07-21",
-      "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+      "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+      "languages": [
+        "python"
+      ],
+      "hasNotes": true,
+      "notesUpdatedAt": "2026-12-12T16:22:32.074812+00:00"
     },
     {
       "id": "median-of-two-sorted-arrays",
@@ -72,7 +87,12 @@
       "memory": "",
       "beats": null,
       "solvedAt": "2026-08-02",
-      "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/"
+      "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+      "languages": [
+        "python"
+      ],
+      "hasNotes": true,
+      "notesUpdatedAt": "2026-12-12T16:22:32.074851+00:00"
     },
     {
       "id": "zigzag-conversion",
@@ -89,7 +109,12 @@
       "memory": "16.9 MB",
       "beats": 93.0,
       "solvedAt": "2026-08-10",
-      "url": "https://leetcode.com/problems/zigzag-conversion/"
+      "url": "https://leetcode.com/problems/zigzag-conversion/",
+      "languages": [
+        "python"
+      ],
+      "hasNotes": true,
+      "notesUpdatedAt": "2026-12-12T16:22:32.075131+00:00"
     },
     {
       "id": "reverse-integer",
@@ -106,7 +131,12 @@
       "memory": "16.5 MB",
       "beats": 90.1,
       "solvedAt": "2026-08-14",
-      "url": "https://leetcode.com/problems/reverse-integer/"
+      "url": "https://leetcode.com/problems/reverse-integer/",
+      "languages": [
+        "python"
+      ],
+      "hasNotes": true,
+      "notesUpdatedAt": "2026-12-12T16:22:32.074978+00:00"
     },
     {
       "id": "palindrome-number",
@@ -123,7 +153,12 @@
       "memory": "16.6 MB",
       "beats": 75.3,
       "solvedAt": "2026-08-20",
-      "url": "https://leetcode.com/problems/palindrome-number/"
+      "url": "https://leetcode.com/problems/palindrome-number/",
+      "languages": [
+        "python"
+      ],
+      "hasNotes": true,
+      "notesUpdatedAt": "2026-12-12T16:22:32.074952+00:00"
     },
     {
       "id": "container-with-most-water",
@@ -142,7 +177,12 @@
       "memory": "29.1 MB",
       "beats": 64.5,
       "solvedAt": "2026-09-04",
-      "url": "https://leetcode.com/problems/container-with-most-water/"
+      "url": "https://leetcode.com/problems/container-with-most-water/",
+      "languages": [
+        "python"
+      ],
+      "hasNotes": true,
+      "notesUpdatedAt": "2026-12-12T16:22:32.074768+00:00"
     },
     {
       "id": "valid-parentheses",
@@ -160,7 +200,12 @@
       "memory": "16.4 MB",
       "beats": 91.8,
       "solvedAt": "2026-09-12",
-      "url": "https://leetcode.com/problems/valid-parentheses/"
+      "url": "https://leetcode.com/problems/valid-parentheses/",
+      "languages": [
+        "python"
+      ],
+      "hasNotes": true,
+      "notesUpdatedAt": "2026-12-12T16:22:32.075081+00:00"
     },
     {
       "id": "merge-two-sorted-lists",
@@ -178,7 +223,12 @@
       "memory": "16.5 MB",
       "beats": 85.0,
       "solvedAt": "2026-09-25",
-      "url": "https://leetcode.com/problems/merge-two-sorted-lists/"
+      "url": "https://leetcode.com/problems/merge-two-sorted-lists/",
+      "languages": [
+        "python"
+      ],
+      "hasNotes": true,
+      "notesUpdatedAt": "2026-12-12T16:22:32.074875+00:00"
     },
     {
       "id": "trapping-rain-water",
@@ -198,7 +248,12 @@
       "memory": "18.2 MB",
       "beats": 72.6,
       "solvedAt": "2026-10-18",
-      "url": "https://leetcode.com/problems/trapping-rain-water/"
+      "url": "https://leetcode.com/problems/trapping-rain-water/",
+      "languages": [
+        "python"
+      ],
+      "hasNotes": true,
+      "notesUpdatedAt": "2026-12-12T16:22:32.075019+00:00"
     },
     {
       "id": "climbing-stairs",
@@ -216,7 +271,12 @@
       "memory": "16.3 MB",
       "beats": 95.2,
       "solvedAt": "2026-11-02",
-      "url": "https://leetcode.com/problems/climbing-stairs/"
+      "url": "https://leetcode.com/problems/climbing-stairs/",
+      "languages": [
+        "python"
+      ],
+      "hasNotes": true,
+      "notesUpdatedAt": "2026-12-12T16:22:32.074741+00:00"
     },
     {
       "id": "best-time-to-buy-and-sell-stock",
@@ -234,7 +294,12 @@
       "memory": "27.2 MB",
       "beats": 78.9,
       "solvedAt": "2026-11-20",
-      "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+      "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+      "languages": [
+        "python"
+      ],
+      "hasNotes": true,
+      "notesUpdatedAt": "2026-12-12T16:22:32.074694+00:00"
     },
     {
       "id": "number-of-islands",
@@ -253,7 +318,12 @@
       "memory": "19.3 MB",
       "beats": 69.4,
       "solvedAt": "2026-12-05",
-      "url": "https://leetcode.com/problems/number-of-islands/"
+      "url": "https://leetcode.com/problems/number-of-islands/",
+      "languages": [
+        "python"
+      ],
+      "hasNotes": true,
+      "notesUpdatedAt": "2026-12-12T16:22:32.074910+00:00"
     }
   ]
 }
