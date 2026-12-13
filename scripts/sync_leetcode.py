@@ -42,6 +42,8 @@ LANG_MAP = {
     "php": "php", "swift": "swift", "kotlin": "kotlin", "dart": "dart",
     "golang": "go", "ruby": "ruby", "scala": "scala", "rust": "rust",
     "racket": "racket", "erlang": "erlang", "elixir": "elixir",
+    "bash": "bash", "mysql": "mysql", "mssql": "mssql", "oraclesql": "oraclesql",
+    "postgresql": "postgresql", "pythondata": "pandas",
 }
 
 RECENT_QUERY = """
@@ -107,7 +109,8 @@ def main() -> int:
     for submission in sorted(recent, key=lambda s: int(s["timestamp"])):
         slug = submission["titleSlug"]
         solved_on = datetime.fromtimestamp(int(submission["timestamp"]), TIMEZONE).date().isoformat()
-        language = LANG_MAP.get(submission["lang"], "c")
+        # Unknown names are kept as LeetCode wrote them (the site shows them as-is)
+        language = LANG_MAP.get(submission["lang"], submission["lang"])
 
         existing = by_id.get(slug)
         if existing:

@@ -54,6 +54,9 @@ LANGUAGES = {
     "swift": "Swift", "kotlin": "Kotlin", "dart": "Dart", "go": "Go",
     "ruby": "Ruby", "scala": "Scala", "rust": "Rust", "racket": "Racket",
     "erlang": "Erlang", "elixir": "Elixir",
+    # Shell, database and pandas problems use these:
+    "bash": "Bash", "mysql": "MySQL", "mssql": "MS SQL Server", "oraclesql": "Oracle",
+    "postgresql": "PostgreSQL", "pandas": "Pandas",
 }
 MAX_MARKDOWN_CHARS = 100_000
 
