@@ -185,6 +185,29 @@
       "notesUpdatedAt": "2026-12-12T16:22:32.074768+00:00"
     },
     {
+      "id": "roman-to-integer",
+      "number": 13,
+      "title": "Roman to Integer",
+      "difficulty": "Easy",
+      "tags": [
+        "Hash Table",
+        "Math",
+        "String"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "c",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-09-18",
+      "url": "https://leetcode.com/problems/roman-to-integer/",
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
+    },
+    {
       "id": "valid-parentheses",
       "number": 20,
       "title": "Valid Parentheses",
@@ -302,6 +325,90 @@
       "notesUpdatedAt": "2026-12-12T16:22:32.074694+00:00"
     },
     {
+      "id": "word-frequency",
+      "number": 192,
+      "title": "Word Frequency",
+      "difficulty": "Medium",
+      "tags": [
+        "Shell"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "c",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-09-14",
+      "url": "https://leetcode.com/problems/word-frequency/",
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
+    },
+    {
+      "id": "valid-phone-numbers",
+      "number": 193,
+      "title": "Valid Phone Numbers",
+      "difficulty": "Easy",
+      "tags": [
+        "Shell"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "c",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-09-02",
+      "url": "https://leetcode.com/problems/valid-phone-numbers/",
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
+    },
+    {
+      "id": "transpose-file",
+      "number": 194,
+      "title": "Transpose File",
+      "difficulty": "Medium",
+      "tags": [
+        "Shell"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "c",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-09-14",
+      "url": "https://leetcode.com/problems/transpose-file/",
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
+    },
+    {
+      "id": "tenth-line",
+      "number": 195,
+      "title": "Tenth Line",
+      "difficulty": "Easy",
+      "tags": [
+        "Shell"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "c",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-09-14",
+      "url": "https://leetcode.com/problems/tenth-line/",
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
+    },
+    {
       "id": "number-of-islands",
       "number": 200,
       "title": "Number of Islands",
@@ -324,6 +431,72 @@
       ],
       "hasNotes": true,
       "notesUpdatedAt": "2026-12-12T16:22:32.074910+00:00"
+    },
+    {
+      "id": "circle-and-rectangle-overlapping",
+      "number": 1401,
+      "title": "Circle and Rectangle Overlapping",
+      "difficulty": "Medium",
+      "tags": [
+        "Math",
+        "Geometry"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "c",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-09-19",
+      "url": "https://leetcode.com/problems/circle-and-rectangle-overlapping/",
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
+    },
+    {
+      "id": "running-sum-of-1d-array",
+      "number": 1480,
+      "title": "Running Sum of 1d Array",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Prefix Sum"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "python",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-11-01",
+      "url": "https://leetcode.com/problems/running-sum-of-1d-array/",
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
+    },
+    {
+      "id": "construct-uniform-parity-array-i",
+      "number": 3875,
+      "title": "Construct Uniform Parity Array I",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Math"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "c",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-09-02",
+      "url": "https://leetcode.com/problems/construct-uniform-parity-array-i/",
+      "languages": [],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true
     }
   ]
 }
