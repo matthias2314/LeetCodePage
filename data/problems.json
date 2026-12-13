@@ -146,7 +146,8 @@
       "solvedAt": "2026-12-13",
       "url": "https://leetcode.com/problems/remove-element/",
       "solvedLanguages": [
-        "c"
+        "c",
+        "python"
       ],
       "languages": [],
       "hasNotes": false,
