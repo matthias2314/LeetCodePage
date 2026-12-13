@@ -11,7 +11,7 @@
         "Hash Table"
       ],
       "status": "solved",
-      "myRating": null,
+      "myRating": 4,
       "language": "c",
       "runtime": "",
       "memory": "",
@@ -32,7 +32,7 @@
       "stats": {
         "c": {
           "runtime": "99 ms",
-          "runtimeBeats": 79.0,
+          "runtimeBeats": 79,
           "runtimeSubmission": "2115576137",
           "memory": "9.2 MB",
           "memoryBeats": 39.5,
@@ -40,7 +40,7 @@
         },
         "python": {
           "runtime": "0 ms",
-          "runtimeBeats": 100.0,
+          "runtimeBeats": 100,
           "runtimeSubmission": "2115526457",
           "memory": "13.1 MB",
           "memoryBeats": 18.4,
@@ -200,7 +200,7 @@
       "stats": {
         "c": {
           "runtime": "0 ms",
-          "runtimeBeats": 100.0,
+          "runtimeBeats": 100,
           "runtimeSubmission": "2145885941",
           "memory": "12.1 MB",
           "memoryBeats": 6.2,
@@ -239,7 +239,7 @@
       "stats": {
         "python": {
           "runtime": "0 ms",
-          "runtimeBeats": 100.0,
+          "runtimeBeats": 100,
           "runtimeSubmission": "2216450385",
           "memory": "19 MB",
           "memoryBeats": 81.9,
@@ -394,7 +394,7 @@
           "runtimeBeats": 5.8,
           "runtimeSubmission": "2142075548",
           "memory": "3.9 MB",
-          "memoryBeats": 6.0,
+          "memoryBeats": 6,
           "memorySubmission": "2142075378"
         }
       }
@@ -428,7 +428,7 @@
       "stats": {
         "c": {
           "runtime": "210 ms",
-          "runtimeBeats": 0.0,
+          "runtimeBeats": 0,
           "runtimeSubmission": "2146840687",
           "memory": "8.5 MB",
           "memoryBeats": 13.2,
@@ -467,7 +467,7 @@
       "stats": {
         "python": {
           "runtime": "0 ms",
-          "runtimeBeats": 100.0,
+          "runtimeBeats": 100,
           "runtimeSubmission": "2187333166",
           "memory": "19.2 MB",
           "memoryBeats": 68.4,
@@ -475,7 +475,7 @@
         },
         "c": {
           "runtime": "0 ms",
-          "runtimeBeats": 100.0,
+          "runtimeBeats": 100,
           "runtimeSubmission": "2187028971",
           "memory": "11.9 MB",
           "memoryBeats": 5.4,
@@ -512,7 +512,7 @@
       "stats": {
         "c": {
           "runtime": "0 ms",
-          "runtimeBeats": 100.0,
+          "runtimeBeats": 100,
           "runtimeSubmission": "2128671797",
           "memory": "9.5 MB",
           "memoryBeats": 3.9,
