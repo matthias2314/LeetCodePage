@@ -181,7 +181,7 @@
         "String"
       ],
       "status": "solved",
-      "myRating": null,
+      "myRating": 2,
       "language": "c",
       "runtime": "",
       "memory": "",
