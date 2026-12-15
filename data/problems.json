@@ -171,6 +171,54 @@
       }
     },
     {
+      "id": "integer-to-roman",
+      "number": 12,
+      "title": "Integer to Roman",
+      "difficulty": "Medium",
+      "tags": [
+        "Hash Table",
+        "Math",
+        "String"
+      ],
+      "status": "solved",
+      "myRating": null,
+      "language": "c",
+      "runtime": "",
+      "memory": "",
+      "beats": null,
+      "solvedAt": "2026-12-14",
+      "url": "https://leetcode.com/problems/integer-to-roman/",
+      "solvedLanguages": [
+        "c",
+        "python"
+      ],
+      "languages": [
+        "c",
+        "python"
+      ],
+      "hasNotes": false,
+      "notesUpdatedAt": null,
+      "syncedFromLeetCode": true,
+      "stats": {
+        "python": {
+          "runtime": "13 ms",
+          "runtimeBeats": 8.6,
+          "runtimeSubmission": "2216976946",
+          "memory": "19.1 MB",
+          "memoryBeats": 84.3,
+          "memorySubmission": "2216976946"
+        },
+        "c": {
+          "runtime": "4 ms",
+          "runtimeBeats": 57.3,
+          "runtimeSubmission": "2216884823",
+          "memory": "9.9 MB",
+          "memoryBeats": 32.1,
+          "memorySubmission": "2216884823"
+        }
+      }
+    },
+    {
       "id": "roman-to-integer",
       "number": 13,
       "title": "Roman to Integer",
@@ -189,13 +237,15 @@
       "solvedAt": "2026-09-18",
       "url": "https://leetcode.com/problems/roman-to-integer/",
       "languages": [
-        "c"
+        "c",
+        "python"
       ],
       "hasNotes": false,
       "notesUpdatedAt": null,
       "syncedFromLeetCode": true,
       "solvedLanguages": [
-        "c"
+        "c",
+        "python"
       ],
       "stats": {
         "c": {
@@ -205,6 +255,14 @@
           "memory": "12.1 MB",
           "memoryBeats": 6.2,
           "memorySubmission": "2145885941"
+        },
+        "python": {
+          "runtime": "7 ms",
+          "runtimeBeats": 67.1,
+          "runtimeSubmission": "2216955302",
+          "memory": "19.2 MB",
+          "memoryBeats": 25.3,
+          "memorySubmission": "2216955302"
         }
       }
     },
